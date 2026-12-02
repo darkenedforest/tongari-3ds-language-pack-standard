@@ -15,3 +15,5 @@ A deliverable is a directory with `manifest.json`, `strings.tsv`, and, when appl
 See [format and integration rules](docs/format.md). The verified upstream resource locations are documented; the game-wide canonical catalog and game runtime adapter are not shipped by this draft.
 
 See the [qualification gates](docs/qualification.md) for moving from draft to stable.
+
+See [terminology QA](docs/terminology-qa.md) and [bug intake](docs/bug-intake.md) before certifying a language pack.
