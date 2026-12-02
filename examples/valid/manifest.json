@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "game": "00040000000B4A00",
+  "locale": "fr",
+  "displayName": "Français (exemple)",
+  "catalogSha256": "30b8e8ff4234e373b52dfbd298e25a17d3966701eefe25ea4aa4468d3ac3c88d",
+  "credits": [
+    "Synthetic demonstration"
+  ],
+  "rightsNotes": "Original synthetic example, no game data."
+}

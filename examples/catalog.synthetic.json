@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "game": "00040000000B4A00",
+  "profile": "synthetic-only",
+  "entries": [
+    {
+      "id": "term.spell.demo",
+      "kind": "text",
+      "surface": "term.spell",
+      "required": true,
+      "controls": []
+    },
+    {
+      "id": "msg.demo.101.0",
+      "kind": "text",
+      "surface": "dialogue",
+      "required": true,
+      "controls": [
+        "<P>",
+        "<c4>",
+        "</c>",
+        "<X1>"
+      ],
+      "termIds": [
+        "term.spell.demo"
+      ],
+      "maxLines": 3
+    }
+  ]
+}
