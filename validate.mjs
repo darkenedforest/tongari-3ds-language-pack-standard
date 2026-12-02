@@ -32,7 +32,7 @@ function png(b){
  throw Error('invalid PNG chunks');
 }
 export function validate(pack,cat){
- const errors=[], defs=new Map(), values=new Map(), images=new Set();let c,m,names,catalogHash;
+ const errors=[], defs=new Map(), values=new Map(), images=new Set();let c,m,names,catalogHash,pendingTerms=0;
  try {
   const bytes=file(cat);catalogHash=createHash('sha256').update(bytes).digest('hex');c=JSON.parse(utf8(bytes));
   if(!keys(c,['schema','game','profile','entries'])||c.schema!==1||c.game!==GAME||!str(c.profile)||!Array.isArray(c.entries)||!c.entries.length) throw Error('invalid header');
@@ -40,21 +40,22 @@ export function validate(pack,cat){
    const core=['id','kind','surface','required'];
    if(!obj(e)||!str(e.id)||!ID.test(e.id)||!str(e.surface)||typeof e.required!=='boolean'||defs.has(e.id)) throw Error('invalid/duplicate target: '+e?.id);
    if(e.kind==='text'){
-    if(!keys(e,[...core,'controls'],['termIds','maxLines','maxCodePoints'])||!Array.isArray(e.controls)||!e.controls.every(x=>str(x)&&supported.test(x))||
-       ('maxLines' in e&&!nat(e.maxLines))||('maxCodePoints' in e&&!nat(e.maxCodePoints))||
-       ('termIds' in e&&(!Array.isArray(e.termIds)||!e.termIds.every(x=>str(x)&&ID.test(x))||new Set(e.termIds).size!==e.termIds.length))) throw Error('invalid text target: '+e.id);
+    if(!keys(e,[...core,'controls'],['termIds','reviewTermIds','maxLines','maxCodePoints','orderedControls','allowEmpty'])||!Array.isArray(e.controls)||!e.controls.every(x=>str(x)&&supported.test(x))||
+       ('allowEmpty' in e&&(typeof e.allowEmpty!=='boolean'||(e.allowEmpty&&e.controls.length>0)))||('orderedControls' in e&&typeof e.orderedControls!=='boolean')||('maxLines' in e&&!nat(e.maxLines))||('maxCodePoints' in e&&!nat(e.maxCodePoints))||
+       (['termIds','reviewTermIds'].some(k=>k in e&&(!Array.isArray(e[k])||!e[k].every(x=>str(x)&&ID.test(x))||new Set(e[k]).size!==e[k].length)))) throw Error('invalid text target: '+e.id);
    }else if(e.kind!=='image'||!keys(e,[...core,'width','height'])||!nat(e.width)||!nat(e.height)) throw Error('invalid image target: '+e.id);
    defs.set(e.id,e);
   }
-  for(const e of defs.values()) for(const id of e.termIds??[]){
+  for(const e of defs.values()) for(const id of [...(e.termIds??[]),...(e.reviewTermIds??[])]){
    const d=defs.get(id);if(id===e.id||d?.kind!=='text'||!d.required||!d.surface.startsWith('term.')||d.controls.length) throw Error('invalid term reference: '+e.id+' / '+id);
   }
  }catch(e){return {errors:['Catalog: '+e.message]};}
  try{
-  names=dir(pack);for(const n of names) if(!['manifest.json','strings.tsv','art'].includes(n)) errors.push('Unexpected pack entry: '+n);
+  names=dir(pack);for(const n of names) if(!['manifest.json','strings.tsv','art','terminology.tsv'].includes(n)) errors.push('Unexpected pack entry: '+n);
   m=JSON.parse(utf8(file(join(pack,'manifest.json'),262144)));
-  if(!keys(m,['schema','game','locale','displayName','catalogSha256','credits','rightsNotes'],['termForms'])||m.schema!==1||m.game!==GAME||
+  if(!keys(m,['schema','game','locale','displayName','catalogSha256','credits','rightsNotes'],['termForms','menuText'])||m.schema!==1||m.game!==GAME||
      !str(m.locale)||Intl.getCanonicalLocales(m.locale)[0]!==m.locale||!str(m.displayName)||!str(m.rightsNotes)||!Array.isArray(m.credits)||!m.credits.length||!m.credits.every(str)) throw Error('invalid manifest');
+  if('menuText' in m && (!keys(m.menuText,['language','more','saved','saveError'])||!Object.values(m.menuText).every(x=>str(x)&&x===x.normalize('NFC')&&!/[\u0000-\u001f]/u.test(x)))) throw Error('invalid menuText');
   if(m.catalogSha256!==catalogHash) errors.push('Catalog SHA-256 mismatch');
   if(Object.hasOwn(m,'termForms')){
    if(!obj(m.termForms)) throw Error('invalid termForms');
@@ -70,23 +71,51 @@ export function validate(pack,cat){
   if(lines.pop()!==''||lines.shift()!=='id\ttext') throw Error('need id<TAB>text header and final newline');
   for(const [i,line] of lines.entries()){
    const parts=line.split('\t'),[id,raw]=parts;
-   if(parts.length!==2||!str(raw)||raw!==raw.normalize('NFC')||/[\u0000-\u001f\u007f]/u.test(raw)||/\\/u.test(raw.replace(/\\[\\n]/gu,''))){errors.push('Malformed TSV row '+(i+2));continue;}
+   if(parts.length!==2||(!str(raw)&&!(raw===''&&defs.get(id)?.allowEmpty))||raw!==raw.normalize('NFC')||/[\u0000-\u001f\u007f]/u.test(raw)||/\\/u.test(raw.replace(/\\[\\n]/gu,''))){errors.push('Malformed TSV row '+(i+2));continue;}
    const d=defs.get(id);if(d?.kind!=='text'){errors.push('Unknown text target: '+id);continue;}
    if(values.has(id)){errors.push('Duplicate text target: '+id);continue;}
    const value=raw.replace(/\\(n|\\)/gu,(_,x)=>x==='n'?'\n':'\\');
    values.set(id,value);
    const actual=[...value.matchAll(token)].map(x=>x[0]);
-   if(JSON.stringify(actual.slice().sort())!==JSON.stringify(d.controls.slice().sort())) errors.push('Control tokens differ: '+id);
+   if(JSON.stringify(d.orderedControls?actual:actual.slice().sort())!==JSON.stringify(d.orderedControls?d.controls:d.controls.slice().sort())) errors.push('Control tokens differ: '+id);
    let depth=0;
    for(const t of actual){if(/^<c[0-9]+>$/u.test(t))depth++;if(t==='</c>'&&--depth<0){errors.push('Color nesting: '+id);break;}}
    if(depth>0)errors.push('Color nesting: '+id);
    if(d.maxLines&&value.split('\n').length>d.maxLines) errors.push('Explicit line limit: '+id);
    if(d.maxCodePoints&&[...value.replace(token,'').replace(/\n/gu,'')].length>d.maxCodePoints) errors.push('Fixed text limit: '+id);
   }
-  for(const [id,value] of values) for(const t of defs.get(id).termIds??[]){
-   const plain=value.replace(token,'').toLocaleLowerCase(m.locale);
-   if(![values.get(t),...(m.termForms?.[t]??[])].some(x=>str(x)&&plain.includes(x.toLocaleLowerCase(m.locale)))) errors.push('Canonical term missing: '+id+' / '+t);
+  function termPresent(id,t){
+   const fold=s=>s.replace(token,' ').replaceAll('▼',' ').replace(/\s+/gu,' ').trim().toLocaleLowerCase(m.locale);
+   const plain=fold(values.get(id)??'');
+   return [values.get(t),...(m.termForms?.[t]??[])].some(v=>{
+    if(!str(v))return false;
+    const term=fold(v);if(!term)return false;
+    let at=plain.indexOf(term);
+    while(at>=0){
+     const latin=/[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]/u.test(term);
+     if(!latin||(!/[\p{L}\p{N}]/u.test(plain[at-1]??'')&&!/[\p{L}\p{N}]/u.test(plain[at+term.length]??'')))return true;
+     at=plain.indexOf(term,at+1);
+    }
+    return false;
+   });
   }
+  for(const id of values.keys())for(const t of defs.get(id).termIds??[]){
+   if(!termPresent(id,t))errors.push('Canonical term missing: '+id+' / '+t);
+  }
+  const pending=new Set();
+  for(const e of defs.values())for(const t of e.reviewTermIds??[])pending.add(e.id+' / '+t);
+  if(names.includes('terminology.tsv')){
+   const lines=utf8(file(join(pack,'terminology.tsv'))).split(/\r?\n/u),seen=new Set();
+   if(lines.pop()!==''||lines.shift()!=='record\tterm\tdecision\tnote')throw Error('Invalid terminology table');
+   for(const line of lines){
+    const fields=line.split('\t'),[id,term,decision,note]=fields,k=id+' / '+term;
+    if(fields.length!==4||!values.has(id)||!defs.get(term)?.surface.startsWith('term.')||seen.has(k)||!['review','reference','unrelated'].includes(decision)) {errors.push('Invalid terminology decision: '+k);continue;}
+    seen.add(k);if(decision==='review')pending.add(k);else pending.delete(k);
+    if(decision==='reference'&&!termPresent(id,term))errors.push('Canonical term missing: '+k);
+    if(decision==='unrelated'&&(!str(note)||defs.get(id).termIds?.includes(term)))errors.push('Unexplained or conflicting terminology exception: '+k);
+   }
+  }
+  pendingTerms=pending.size;
  }catch(e){errors.push('Strings: '+e.message);}
  try{
   if(names.includes('art'))for(const name of dir(join(pack,'art'))){
@@ -97,7 +126,7 @@ export function validate(pack,cat){
   }
  }catch(e){errors.push('Art: '+e.message);}
  for(const [id,d] of defs)if(d.required&&!(d.kind==='text'?values:images).has(id))errors.push('Missing required target: '+id);
- return {locale:m.locale,profile:c.profile,textCount:values.size,artCount:images.size,targetCount:defs.size,errors};
+ return {locale:m.locale,profile:c.profile,textCount:values.size,artCount:images.size,targetCount:defs.size,pendingTerminology:pendingTerms,errors};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  if(process.argv.length!==4){console.error('Usage: node validate.mjs <pack> <catalog>');process.exitCode=2;}

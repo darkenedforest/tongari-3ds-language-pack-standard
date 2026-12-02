@@ -17,3 +17,7 @@ node_modules/
 /inputs/
 /build/
 /private/
+
+__pycache__/
+*.pyc
+/dist/

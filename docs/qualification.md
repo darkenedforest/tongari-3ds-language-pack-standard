@@ -1,6 +1,6 @@
 # Standard qualification gates
 
-This draft is built to change as real evidence comes in. A passing synthetic test is not a launch gate.
+The current [reference qualification record](reference-qualification.md) contains measured production results and the remaining release gates.
 
 | Pass | Outcome needed |
 |---|---|

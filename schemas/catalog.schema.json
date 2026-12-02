@@ -57,6 +57,12 @@
                   "pattern": "^(<P>|<X[0-9]+>|<c[0-9]+>|</c>|\\[\\$[0-9]+\\])$"
                 }
               },
+              "allowEmpty": {
+                "type": "boolean"
+              },
+              "orderedControls": {
+                "type": "boolean"
+              },
               "termIds": {
                 "type": "array",
                 "items": {
@@ -72,6 +78,14 @@
               "maxCodePoints": {
                 "type": "integer",
                 "minimum": 1
+              },
+              "reviewTermIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9._-]{0,119}$"
+                },
+                "uniqueItems": true
               }
             }
           },

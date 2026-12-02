@@ -1,0 +1,52 @@
+# Game 4 engine guide for translation agents
+
+## Cartridge and resource structure
+
+The Japanese Game 4 title ID is 00040000000B4A00. The .3ds/.cci cartridge is NCSD. Partition zero is the game NCCH. ExeFS contains the program, banner and icon. RomFS contains game assets. Most relevant archives use the TBAF container and the .tarc extension. An entry has an identity, stored offset/length, decoded length, and compression state. Game resources include LZ11 members. A byte offset in an extracted release is specific to that build. A contributor identifies a field by the logical ID in the assigned catalog.
+
+The master uses a common gameplay executable. The in-game title menu reads the installed locale list. Other → Language selects the preference for the next launch. The website selects which packs to install. Gameplay options belong to the integration maintainer. Changes to event actions, save flags, code, archives or guessed offsets should never be submitted in pack/.
+
+## Dialogue, choices and one-line messages
+
+RomFS/message/message.tarc contains four members. message.rndx indexes message.rdbt. onemsg.rndx independently indexes onemsg.rdbt. A little-endian index entry is three unsigned 32-bit words: group ID, byte offset, byte length. Inside a RESO message group, the slot count is at +4 and the length/offset pairs start at +16. UTF-16LE slot bodies may share storage. Flat one-line records have a separate onemsg.GROUP.0 identity. The compiler changes offsets and lengths consistently when text grows and preserves unedited native controls.
+
+Use this command on every unfamiliar placeholder or choice:
+
+    python author.py explain msg.32083.16 --profile en
+
+The result contains text, placeholder positions, raw UTF-16 units, decoded command operands, and a description for known commands. The same operation works on the Japanese and Italian profiles. If a group was added by the English feature set, the earlier profiles can report an absent ID.
+
+| Representation | Meaning and editing rule |
+| --- | --- |
+| <X1>, <X2>, … in a real catalog | Each number indexes a protected sequence in this individual record. The meaning can differ between records. Keep the sequence and position relative to the affected words and choices. Run explain to see the exact original words. |
+| Native message command | Many commands begin with UTF-16 U+0024, use operands encoded as U+8000 plus a numeric value, separate operands with U+0027 and terminate with U+003B. The upstream notation [$19'65] describes an opcode and destination operand. The public pack uses a protected placeholder. Never type the command bytes or invent operands in strings.tsv. |
+| U+0000 and U+000C | The upstream text pipeline divides pages/fields at NUL and retains a control tail that can contain form feed. Their placeholders carry exact native units through compilation. A record can have several pages before its tail. |
+| ▼, U+25BC | The dialogue renderer uses this as a line marker. In the native dialogue compiler the two TSV characters backslash+n also produce this marker. Some single-line labels draw the triangle literally. Check the consuming screen. A known English shop-pricing issue involves this distinction. |
+| TSV escapes | A physical line is one ID, one tab, one value. Use two backslashes for one literal backslash. Save UTF-8 without BOM, NFC, with a final newline. Never paste a physical newline into a field. |
+| Choice markers | Released scripts use native commands 18 and 19 in choices, with operands linking to reply slots. Command 55 occurs at the start of choice lists. Preserve the number, order, destinations and trailing controls. A menu’s selected position may drive a gameplay variable. Translate the caption in each original position. |
+| Dynamic text | Names, control effects and gendered endings can be inserted at runtime. [$500] is a documented name-handler anchor. The Italian extension uses [$599] for o/a and [$598] for i/e. Count the displayed text after expansion when checking fit. An unidentified command remains an opaque placeholder until its behavior is verified. |
+| Legacy synthetic examples | The examples exercise <P>, <Xn>, color tags and term forms. The real exporter represents protected sequences with the exact numbered controls declared by each target. |
+
+The tagged Italian renderer uses different constraints for dialogue, letters and short choices. Its choice builder budgets 15 characters in a 16-unit consumer and measures roughly 150 pixels for that particular menu treatment. These are profile-specific observations. Run the preview against the actual pane, proportional glyphs, page breaks, longer player names and both branches of a choice. [Pinned message format](https://github.com/chokercrave/mahou-no-machi-patch/blob/b6187bc5ede2a368a6de0d75f51cc5da47b71cf2/scripts/reso.py) · [Pinned layout and choice compiler](https://github.com/chokercrave/mahou-no-machi-patch/blob/b6187bc5ede2a368a6de0d75f51cc5da47b71cf2/scripts/build_text.py)
+
+## Event bytecode
+
+RomFS/script.tarc contains EVSC event records and actor scripts. The event and actor record indexes are paired with their own data stores. EVSC3.00 uses eight-byte tokens arranged as prefix expressions. In the upstream disassembler, 0x061 displays a speaker/file/line dialogue, 0x063 is used by one-line prompts, 0x08E writes a variable, 0x08F reads one, and conditional/unconditional jump targets refer to positions inside the event. These instructions select game behavior and message IDs. A dialogue translation changes the referenced record. Preserve reply ordering and action semantics. If a new action is required, record the event ID, source choice and expected result in QA.md for the maintainer. [Tagged EVSC decoder](https://github.com/chokercrave/mahou-no-machi-patch/blob/b6187bc5ede2a368a6de0d75f51cc5da47b71cf2/scripts/evsc.py)
+
+## Names, items, spells and fixed UI
+
+- NPCs use 284 records of 176 bytes. The English display catalog comes from NpcData.npdt. Its first record begins at byte 36. The RNDX IDs associate each row with NpcDataOfs.rdbt. NpcDataVlg.npvdt contains the first 160 corresponding village rows after a 12-byte header. The Japanese references align by row across these stores, including byte-identical records that belong to separate IDs. English leaves Japanese names in the two companion stores. Italian localizes all three. The new-locale compiler synchronizes mapped text fields by row while preserving non-text bytes. This relationship is exercised in the playtest build.
+- The record’s name starts at UTF-16 unit 6, with 10 units including termination in the ordinary layout. The adjacent pronoun field starts at unit 16 and has 6 units. A released long name can occupy both fields. The catchphrase starts at unit 22 and has 18 units. Six ending fields start at unit 40 and have 6 units each. Catalog limits follow the source record shape. An explicitly empty phonetic/grammatical field is allowed when the catalog marks it allowEmpty. Never truncate a spelling silently.
+- Item and product names live in RESO stores inside item/item_common.tarc and ucc/ucc_common.tarc. Spell vocabulary also appears in ui/menu_input_magic.tarc. A slot may contain several strings separated by NUL. term.item, term.ucc and term.spell IDs distinguish the archive member, slot and field. Translate fields in place by ID. Keep related forms in the manifest when the locale needs inflections.
+- The three supported common.tarc tables are MenuString, ItemSlotWindowMessageData and GameCoinShop. The table contains a UTF-16 pool and relocated pointers in records. The compiler rebuilds the pool, preserves non-pointer fields, relocates each pointer and updates the table header. table IDs retain the row and field within that table.
+- code.ui IDs represent reviewed string loads in the common executable. The preview builder verifies the reference fingerprints and writes the submitted string through the maintainer adapter. Contributors supply text within its limit. See the qualification record for outstanding upstream targets.
+
+## Art and layouts
+
+1. Search catalog.json for the archive, texture or pane. The image surface includes the RomFS path, TBAF member hash and occurrence, and nested resource path. Duplicate member names exist in real magazine assets.
+2. Run author.py image with the exact art ID to decode its PNG locally. For UI, the adapter opens a TBAF member, decompresses it where necessary, traverses the DARC directory and reads BCLIM dimensions/format from the CLIM/imag footer. BCLIM uses tiled image data; ETC1 and ETC1A4 have different alpha handling.
+3. Work at the assigned dimensions. Keep the original composition, edges, alpha, typography, borders, active/pressed states and color format. Label artwork may appear in normal, highlighted and animated variants. Supply only the permitted replacement PNGs. A partial delivery should identify inherited graphics in QA.
+4. For a model texture, the adapter identifies a CGFX TXOB object and checks its size, native pixel format, dimensions and data bounds. The catalog exposes single-level targets in changed model members. Preserve UV placement across seams and atlas regions. Multi-level texture chains require maintainer handling.
+5. Rebuild using author.py build. UI pictures are re-encoded into the original native format, including ETC, and retain the original encoded size. BCLYT txt1 panes use bounded UTF-16 storage. The compiler checks writable space, preserves untouched panes and named parts, and reparses the native structures. Game logic may write to these panes at runtime. Verify actual menu transitions, glyph size and tap targets in the game.
+
+The five codec scripts are retrieved from one pinned upstream commit and checked against SHA-256 before use. For an offline build, point TONGARI_ART_CODECS at a directory containing unmodified tbaf.py, darc.py, bclim.py, bclyt.py and cgfx.py from that revision. Installing a new font or replacing a character map requires integration review. [Tagged art build](https://github.com/chokercrave/mahou-no-machi-patch/blob/b6187bc5ede2a368a6de0d75f51cc5da47b71cf2/scripts/build_images.py)

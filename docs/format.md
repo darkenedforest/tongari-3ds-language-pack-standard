@@ -1,10 +1,10 @@
-# Pack format v0.1
+# Pack format v0.2
 
 ## Pack directory
 - `manifest.json` contains `schema: 1`, `game: "00040000000B4A00"`, BCP 47-ish `locale` (e.g. `fr`, `pt-BR`), localized `displayName`, `catalogSha256` (exact catalog bytes, lowercase hex), `credits` (nonempty string array), and `rightsNotes` (nonempty scope/provenance statement).
 - `strings.tsv` starts with `id<TAB>text`. One physical line per catalog ID, UTF-8 without BOM. Use the two characters backslash+n for an explicit line break and backslash+backslash for a literal backslash. Actual tab/newline characters inside a value are prohibited. Use NFC (normalization form C).
 - Optional `art/<id>.png` contains rights-cleared replacement images at catalog sizes. PNG only. Original assets should remain local; the integration team can render overlay instructions separately. The standard does not grant rights in any submitted file.
-- Missing required entries are errors. Missing optional entries are intentional fallbacks selected by the master build. Do not use empty strings as fallbacks. Missing glyphs and unreviewed layouts must be reported separately. A pack cannot supply code, raw binaries, archive members, scripts, or addresses.
+- Missing required entries are errors. Missing optional entries are intentional fallbacks selected by the master build. Only an explicit allowEmpty catalog field accepts an empty value. Missing glyphs and unreviewed layouts must be reported separately. A pack cannot supply code, raw binaries, archive members, scripts, or addresses.
 
 ## Catalog contract
 The integration side generates a base/profile-specific JSON catalog. Format: `{ "schema":1, "game":"00040000000B4A00", "profile":"non-empty name", "entries":[...] }`. IDs are ASCII path-independent identifiers, from the engine's logical namespace plus stable record identity; not a line number assigned by a translation tool. Every entry copies source-required controls into `controls` only, not source prose. `text` entries require `id`, `kind:"text"`, `surface`, `required`, `controls` (array such as `["<P>","<X1>","<c4>","</c>"]`) and may supply conservative fixed limits `maxLines` and `maxCodePoints` per target. `image` entries require `id`, `kind:"image"`, `surface`, `required`, `width`, `height`. Examples are synthetic.
@@ -19,3 +19,10 @@ Catalog owners retain a separate private map from logical IDs to container/membe
 
 ## Terminology
 Canonical records include item/product names, spell names, NPC names and catchphrases. Set a referring text entry's optional catalog `termIds` array to the canonical text IDs that must appear in that string. The locale may use optional `termForms` in the manifest, mapping canonical IDs to reviewed alternate translations such as inflections and abbreviated menu labels. Explicit hard-coded references in dialogue, menus and script text must be catalogued. The checker tests literal occurrence; dynamic substitutions, artwork, and intentional catchphrase repetition require in-context QA.
+
+## Version 0.2 additions
+
+Text targets may set orderedControls to true to require the same control sequence as the source. A catalog owner may set allowEmpty on a control-free target to permit a deliberate empty translation. Existing v0.1 manifests and catalogs retain their semantics. Regenerate and validate against the new fingerprint when extending a catalog. The producer and the validator must both support the added fields.
+The optional reviewTermIds array records candidate canonical references requiring context review. The optional pack/terminology.tsv can record decisions. The workspace starter creates this file. The catalog hash protects the list of assigned decisions. See terminology-qa.md for the decision names and reporting behavior.
+
+The optional manifest.menuText object supplies localized captions for the language selector. Its fields are language, more, saved and saveError. The title menu measures labels at a fixed lettering scale. Choose a shorter natural caption when text exceeds the native width.

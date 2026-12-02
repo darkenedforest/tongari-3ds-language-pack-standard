@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,cpSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
@@ -28,3 +29,28 @@ test('rejects binary payloads',t=>assert.match(run(t,p=>writeFileSync(join(p,'co
 test('rejects unknown escapes',t=>assert.match(run(t,p=>edit(p,'strings.tsv',s=>s.replace('essaie','essaie\\q'))).join(),/Malformed TSV row/));
 test('allows explicit line breaks',t=>assert.deepEqual(run(t,p=>edit(p,'strings.tsv',s=>s.replace('essaie','essaie\\n'))),[]));
 test('rejects duplicate keys',t=>assert.match(run(t,p=>edit(p,'strings.tsv',s=>s+'term.spell.demo\tAutre\n')).join(),/Duplicate/));
+function productionFixture(t,modify){
+ const tmp=mkdtempSync(join(tmpdir(),'tongari-catalog-'));
+ t.after(()=>rmSync(tmp,{recursive:true,force:true}));
+ const folder=join(tmp,'pack');cpSync(example,folder,{recursive:true});
+ const schema=JSON.parse(readFileSync(cat,'utf8'));
+ const target={id:'msg.test',surface:'native.msg',kind:'text',required:true,controls:['<X1>','<X2>'],orderedControls:true,reviewTermIds:['term.spell.demo']};
+ schema.entries.push(target,{id:'term.npc.test.pronoun',surface:'term.npc.pronoun',kind:'text',required:true,controls:[],allowEmpty:true});
+ const bytes=JSON.stringify(schema),c=join(tmp,'catalog.json');writeFileSync(c,bytes);
+ edit(folder,'manifest.json',s=>JSON.stringify({...JSON.parse(s),catalogSha256:createHash('sha256').update(bytes).digest('hex')}));
+ edit(folder,'strings.tsv',s=>s+'msg.test\t<X1>Voile de lune<X2>\nterm.npc.test.pronoun\t\n');
+ modify?.(folder);
+ return validate(folder,c);
+}
+test('blank approved fields and preserved native control order pass',t=>{
+ const r=productionFixture(t);assert.deepEqual(r.errors,[]);assert.equal(r.pendingTerminology,1);
+});
+test('an omitted review row stays pending',t=>{
+ const r=productionFixture(t,p=>writeFileSync(join(p,'terminology.tsv'),'record\tterm\tdecision\tnote\n'));assert.equal(r.pendingTerminology,1);
+});
+test('an explicit canonical reference resolves its review row',t=>{
+ const r=productionFixture(t,p=>writeFileSync(join(p,'terminology.tsv'),'record\tterm\tdecision\tnote\nmsg.test\tterm.spell.demo\treference\t\n'));assert.deepEqual(r.errors,[]);assert.equal(r.pendingTerminology,0);
+});
+test('native controls cannot change order',t=>{
+ const r=productionFixture(t,p=>edit(p,'strings.tsv',s=>s.replace('<X1>Voile de lune<X2>','<X2>Voile de lune<X1>')));assert.match(r.errors.join(),/Control tokens differ/);
+});

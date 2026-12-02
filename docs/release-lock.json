@@ -1,0 +1,22 @@
+{
+  "titleId": "00040000000B4A00",
+  "base": {
+    "md5": "343ea3fceb37e6c690b0e2e815a40a7b",
+    "sha256": "8d425a9e0e0cad2f3efcef8aaadce561860c06619a43290e1a9af6616f753f86",
+    "size": 268435456
+  },
+  "en": {
+    "version": "1.5",
+    "patchUrl": "https://storage.googleapis.com/media-library-119506-public/patches/3ds/tongari-boushi-eng-v1.5.xdelta",
+    "patchSha256": "01b5144359865758885eb7e53b0b0ac6a3eb42699d2dd563e445a4bd58e09ff3",
+    "patchedSha256": "a97a6e47dbe7f020b808cdd07c65f41c5074ef7898ccfa2178d77654db50c2b7",
+    "resultHashProvenance": "publisher and locally verified"
+  },
+  "it": {
+    "version": "1.9",
+    "patchUrl": "https://storage.googleapis.com/media-library-119506-public/patches/3ds/tongari-boushi-ita-v1.9.xdelta",
+    "patchSha256": "f73d2ced9cf6c372f061b8c3ac472194cc0a5c0eb8da0ce8132789f3c77e678b",
+    "patchedSha256": "290dc012b6d08a5f285fa2ef13217db019e9d7c2cdca567ff96d807887a32393",
+    "resultHashProvenance": "observed locally"
+  }
+}

@@ -12,3 +12,10 @@ Build the canonical term inventory from actual game records, not from translatio
 Example: `term.spell.demo` is the source of truth. The message target, tutorial title and fixed UI string can reference the same ID. This checks vocabulary without forcing identical sentence grammar across locales.
 
 The catalog need not list dynamic insertions as fixed literal occurrences: keep their control tokens, test the runtime substitution against the correct term table, and record a case with maximum plausible rendered width. All these checks apply when importing existing languages as well as new packs.
+## Production terminology decisions
+
+The generated glossary has stable term IDs for NPC names, pronouns, catchphrases, endings, items, products and spells. Use author.py lookup with a term ID to see the canonical text and its enforced dialogue references. Its ID identifies the owner of a catchphrase. A dynamic name insertion keeps a protected command and receives its spelling from the appropriate game record at runtime.
+
+The catalog adds termIds for 2,173 cross-release literal matches in the shipped reference set. Some links are inferred from a unique canonical name occurring in the same Japanese, English and Italian record. Other strong links use isolated text between controls or a matching multiword term in both translations. Color or capitalization alone cannot resolve an ambiguous object. Canonical forms and explicit termForms are checked at word boundaries in languages using alphabetic words. Page and control boundaries separate spans.
+
+reviewTermIds identify additional candidate relationships. The starter pack’s terminology.tsv contains record, term, decision and note columns. A reference decision enforces the canonical name or a declared inflection. An unrelated decision needs a brief explanation. A review decision remains open and is counted in validation and the submission receipt. Removing a row keeps its catalogued decision pending. Review artwork, alternate character/gender branches, and dynamically substituted names in context.

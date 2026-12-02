@@ -1,0 +1,1731 @@
+{
+  "versions": [
+    "EN 1.5",
+    "IT 1.9"
+  ],
+  "counts": {
+    "unchanged": 730,
+    "same-change": 0,
+    "en-only": 173,
+    "it-only": 35,
+    "divergent": 78
+  },
+  "paths": [
+    {
+      "path": "exefs/code.bin",
+      "difference": "divergent",
+      "accounting": "Mapped text plus shared program code",
+      "changedMembers": 0
+    },
+    {
+      "path": "exheader.bin",
+      "difference": "divergent",
+      "accounting": "Shared memory layout",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/common.tarc",
+      "difference": "divergent",
+      "accounting": "Three editable UI tables. Other common members require review.",
+      "changedMembers": 11
+    },
+    {
+      "path": "romfs/content/dlitem_6500.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6501.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6502.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6503.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6504.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6505.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6506.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6510.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6511.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6512.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6513.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6520.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6521.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6522.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6523.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6524.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6900.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6902.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6903.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6904.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6905.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_6906.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7100.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7101.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7102.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7104.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7105.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7109.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7110.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7111.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7112.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7300.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7301.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7302.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7303.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7304.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7503.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_7800.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8000.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8001.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8002.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8003.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8004.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8005.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8006.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8007.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8008.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8009.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8012.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8013.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8014.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8015.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8021.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8022.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8023.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8024.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8029.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8030.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8031.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8032.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8033.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8038.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8039.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8041.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8042.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8046.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8047.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8049.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8350.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8380.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8381.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8382.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8383.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8384.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8385.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8410.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8411.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8413.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8414.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8421.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8422.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8423.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8424.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8425.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8426.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8427.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8428.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8429.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8430.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8435.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8437.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8438.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8550.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8551.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8552.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8580.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8581.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8582.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8583.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8585.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8610.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8611.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8612.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8613.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8614.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8615.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8616.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8617.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8618.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8619.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8620.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8621.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8622.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8623.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8624.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8625.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8628.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8629.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8630.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8631.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8632.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8633.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8634.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8635.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8636.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8637.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8750.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8751.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8752.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8810.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8811.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8812.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8813.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8814.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8816.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8950.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8951.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8952.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8953.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8954.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_8959.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_9000.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_9001.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_9002.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_9003.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_9004.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlitem_9009.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlmall_00.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_01.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_02.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_03.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_05.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_09.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_11.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_13.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_21.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_22.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_23.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_24.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_25.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_26.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_27.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_28.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_29.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_30.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_31.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_32.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_33.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_34.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_35.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_36.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/content/dlshop_37.tarc",
+      "difference": "en-only",
+      "accounting": "English-added downloadable content. Inspect embedded labels.",
+      "changedMembers": 0
+    },
+    {
+      "path": "romfs/item/item_common.tarc",
+      "difference": "divergent",
+      "accounting": "Structured name fields. Inspect other members.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/message/message.tarc",
+      "difference": "divergent",
+      "accounting": "Both message stores. Exact released message replay.",
+      "changedMembers": 4
+    },
+    {
+      "path": "romfs/model/char/npc_model_base.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/model/char/npc_model_clothtex.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/model/map/object/season/map_field_object_tex.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "changedMembers": 9
+    },
+    {
+      "path": "romfs/model/map/plane/map_plane_model.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "changedMembers": 10
+    },
+    {
+      "path": "romfs/model/map/plane/map_plane_tex.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/model/map/shoppingmall/map_shoppingmall_model.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "changedMembers": 50
+    },
+    {
+      "path": "romfs/model/map/shoppingmall/shop_kanban_season_tex.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "changedMembers": 7
+    },
+    {
+      "path": "romfs/model/map/shoppingmall/shop_kanban_tex.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "changedMembers": 27
+    },
+    {
+      "path": "romfs/model/npc/npc_model.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/npc.tarc",
+      "difference": "divergent",
+      "accounting": "Canonical NPC records, mirrored fields and behavior",
+      "changedMembers": 4
+    },
+    {
+      "path": "romfs/script.tarc",
+      "difference": "divergent",
+      "accounting": "Feature behavior and event script records",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/talkstart.tarc",
+      "difference": "en-only",
+      "accounting": "Maintainer review",
+      "changedMembers": 12
+    },
+    {
+      "path": "romfs/ucc/ucc_common.tarc",
+      "difference": "divergent",
+      "accounting": "Structured name fields. Inspect other members.",
+      "changedMembers": 6
+    },
+    {
+      "path": "romfs/ui/menu_acceptable_use_policy.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_arrange_rem.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_audition.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_bankbook.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_bbs.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_buyitem.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 3
+    },
+    {
+      "path": "romfs/ui/menu_change_logo.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_charmake.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_chat.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_chest.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_common.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 3
+    },
+    {
+      "path": "romfs/ui/menu_corde_edit.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 3
+    },
+    {
+      "path": "romfs/ui/menu_corde_sheet.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_customerlist.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_directmail.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_dustbox.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_effect.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_entry_item_name.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_field_map.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_font.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 3
+    },
+    {
+      "path": "romfs/ui/menu_goodslist.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_haircatalog.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_input_magic.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_input_magic2.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_input_mail.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_input_str.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_logo.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 3
+    },
+    {
+      "path": "romfs/ui/menu_magazine.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magazine_tex0.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 168
+    },
+    {
+      "path": "romfs/ui/menu_magazine_tex1.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 145
+    },
+    {
+      "path": "romfs/ui/menu_magazine_tex2.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 336
+    },
+    {
+      "path": "romfs/ui/menu_magic_icon.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_magicpie.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_00.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_01.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_02.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_03.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_04.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_05.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_06.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_07.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_08.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_09.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_10.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_11.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_magpage_13.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_style_00.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_style_01.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_style_02.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_magpage_style_03.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_mainmenu.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_mainmenu_afternoon.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_mainmenu_evening.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_mainmenu_fushigi.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_mainmenu_morning.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_mainmenu_night.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_make_profile.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 4
+    },
+    {
+      "path": "romfs/ui/menu_makechime.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_meal.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_minigame_runway.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_minigame_snapshot.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_mydesign.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_npclist.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_pc_action.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_pcshop.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 6
+    },
+    {
+      "path": "romfs/ui/menu_picturebook.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_recipe.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_recipe_set.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_requestlist.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_safe.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_saleranking.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_saveload.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 3
+    },
+    {
+      "path": "romfs/ui/menu_selectmusic.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_sell.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_setprice.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_shop_mall.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_shop_mall_comment.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_shop_mall_edit.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_shop_mall_gcoin.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_shop_mallranking.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_singminigame.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_solved_event_list.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_staff_roll.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_staff_roll_pic.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 42
+    },
+    {
+      "path": "romfs/ui/menu_stamp.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_status.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_title_d.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_title_u.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_trendranking.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_tutorial.tarc",
+      "difference": "it-only",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    },
+    {
+      "path": "romfs/ui/menu_tutorial_pics.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 356
+    },
+    {
+      "path": "romfs/ui/menu_tutorial_pics2.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 358
+    },
+    {
+      "path": "romfs/ui/menu_tutorial_pics3.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 154
+    },
+    {
+      "path": "romfs/ui/menu_ucc.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 15
+    },
+    {
+      "path": "romfs/ui/menu_uma.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 2
+    },
+    {
+      "path": "romfs/ui/menu_warehouse.tarc",
+      "difference": "divergent",
+      "accounting": "Catalogued pictures and layout panes. Inspect font and other resources.",
+      "changedMembers": 1
+    }
+  ]
+}

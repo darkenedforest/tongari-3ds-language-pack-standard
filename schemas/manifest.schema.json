@@ -57,6 +57,34 @@
           "minLength": 1
         }
       }
+    },
+    "menuText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "more",
+        "saved",
+        "saveError"
+      ],
+      "properties": {
+        "language": {
+          "type": "string",
+          "minLength": 1
+        },
+        "more": {
+          "type": "string",
+          "minLength": 1
+        },
+        "saved": {
+          "type": "string",
+          "minLength": 1
+        },
+        "saveError": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }
