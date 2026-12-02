@@ -17,3 +17,5 @@ See [format and integration rules](docs/format.md). The verified upstream resour
 See the [qualification gates](docs/qualification.md) for moving from draft to stable.
 
 See [terminology QA](docs/terminology-qa.md) and [bug intake](docs/bug-intake.md) before certifying a language pack.
+
+Maintainers: [catalog production](docs/catalog-production.md), [manifest schema](schemas/manifest.schema.json), [catalog schema](schemas/catalog.schema.json).

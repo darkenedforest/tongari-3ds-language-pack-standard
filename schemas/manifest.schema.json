@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Game 4 language pack manifest",
+  "required": [
+    "schema",
+    "game",
+    "locale",
+    "displayName",
+    "catalogSha256",
+    "credits",
+    "rightsNotes"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "game": {
+      "const": "00040000000B4A00"
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalogSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "credits": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "rightsNotes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "termForms": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9._-]{0,119}$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
