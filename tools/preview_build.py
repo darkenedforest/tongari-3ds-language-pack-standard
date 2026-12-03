@@ -71,7 +71,11 @@ def preview(workspace, packroot, program, output):
             try:os.link(src,dst)
             except OSError:shutil.copyfile(src,dst)
         shutil.copytree(ref/'romfs',work/'romfs',copy_function=link)
-        os.replace(work/'message.tarc',work/'romfs/message/message.tarc')
+        # A solo preview includes the same expanded teacher menu as the installer.
+        run('node',ROOT/'tools/event-features.mjs',workspace,work/'events.tarc','expanded')
+        os.replace(work/'events.tarc',work/'romfs/script.tarc')
+        run('node',ROOT/'tools/standard-menu-messages.mjs',workspace,work/'message.tarc',work/'menus.tarc','contributor','expanded')
+        os.replace(work/'menus.tarc',work/'romfs/message/message.tarc')
         for file in (work/'overlay/romfs').rglob('*'):
             if file.is_file():
                 os.replace(file,work/'romfs'/file.relative_to(work/'overlay/romfs'))

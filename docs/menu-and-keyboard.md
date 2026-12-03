@@ -10,7 +10,7 @@ New submissions use manifest schema 2. The generated files are private working a
 | menuText.language | Blue button under Other. |
 | menuText.more | Advances the language list when five or more packs are installed. Four languages fit directly. With five or more there are three language entries per page, More, and Return. |
 | menuText.saved, menuText.saveError | Result of saving the language preference. Use short captions that fit a native button. |
-| menuText.reginald | The additional option in the dorm head’s dialogue. The validator checks the fourth caption in msg.32082.4 against this value. Preserve its choice destination. |
+| menuText.reginald | Town Magic in the dorm head’s dialogue and all eight expanded teacher shortcuts. The validator checks the fourth caption in msg.32082.4 against this value. Preserve its choice destination. |
 | menuText.expandedReginald | Localized installer caption for the optional Reginald feature group. The English archive interface calls it “Expanded Reginald menu.” |
 | reginald-worklist.tsv | A private index of dorm, shop, teacher schedule and lesson groups. Edit the corresponding IDs in pack/strings.tsv. The index includes context around the feature messages. |
 

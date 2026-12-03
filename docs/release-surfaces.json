@@ -26,7 +26,7 @@
     {
       "path": "romfs/common.tarc",
       "difference": "divergent",
-      "accounting": "Three editable UI tables. Other common members require review.",
+      "accounting": "All three members with differing decoded content are catalogued: MenuString, ItemSlotWindowMessageData and GameCoinShop. Other changed packed members decode identically.",
       "changedMembers": 11
     },
     {
@@ -1148,7 +1148,7 @@
     {
       "path": "romfs/ucc/ucc_common.tarc",
       "difference": "divergent",
-      "accounting": "Structured name fields. Inspect other members.",
+      "accounting": "Catalogued native text in slots 0 through 4 and the 23 recipe titles shared across 35 rows in slot 5.",
       "changedMembers": 6
     },
     {

@@ -9,6 +9,7 @@ const [mode,root,out,folder]=process.argv.slice(2);
 const values=mode==='compile'?new Map(fs.readFileSync(path.join(folder,'strings.tsv'),'utf8').split(/\r?\n/).slice(1,-1).map(line=>{
  const [id,s]=line.split('\t');return [id,s.replace(/\\([n\\])/g,(_,x)=>x==='n'?'\n':'\\')];
 })):null;
+const assigned = values ? JSON.parse(fs.readFileSync(path.join(folder,'../catalog.json'))).entries : null;
 const entries=[],rows=[];
 const inventory=JSON.parse(fs.readFileSync(new URL('../docs/inventory.json',import.meta.url)));
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -123,10 +124,31 @@ for(const [rel,kind,slots] of [
   }
   if(changed)archive.update(slot,blob,packGroup({body:blob,isReso:true},bodies));
  }
+ // This last UCC member is a pointer table. Several rows deliberately
+ // share one displayed recipe title. Keep every alias and all row metadata.
+ if(kind==='ucc' && (!assigned || assigned.some(e=>e.surface==='term.ucc.recipe'))){
+  const blob=archive.get(5), count=blob.readUInt32LE(0), start=blob.readUInt32LE(4);
+  if(count!==35 || start<4+count*12 || start>blob.length || start%2)throw Error('Unexpected recipe title table');
+  const header=Buffer.from(blob.subarray(0,start)), addresses=new Map(), pieces=[header];
+  let end=start, consumed=start, changed=false;
+  for(let row=0;row<count;row++){
+   const at=4+row*12, offset=blob.readUInt32LE(at);
+   if(!addresses.has(offset)){
+    if(offset!==consumed)throw Error('Unexpected recipe title pointer at row '+row);
+    const stop=stringEnd(blob,offset,blob.length), original=blob.subarray(offset,stop);
+    const value=field('term.ucc.5.'+row+'.0','term.ucc.recipe',original);
+    addresses.set(offset,end);
+    pieces.push(value,Buffer.alloc(2));end+=value.length+2;consumed=stop+2;
+    changed ||= !value.equals(original);
+   }
+   header.writeUInt32LE(addresses.get(offset),at);
+  }
+  if(addresses.size!==23 || consumed!==blob.length)throw Error('Unaccounted recipe title data');
+  if(changed)archive.update(5,blob,Buffer.concat(pieces));
+ }
  archive.finish();
 }
 // The pinned English release contains 147 item records, 24 shops and one mall.
-const assigned = values ? JSON.parse(fs.readFileSync(path.join(folder,'../catalog.json'))).entries : null;
 const dlcAssigned = !assigned || assigned.some(e => e.surface.startsWith('term.dlc.'));
 const dlcDir = path.join(root,'romfs/content');
 // The displayed English name and a merchandise ID in the same shop agree.
