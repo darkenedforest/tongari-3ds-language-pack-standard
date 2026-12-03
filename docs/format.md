@@ -30,3 +30,5 @@ For a legacy schema 1 pack, the optional manifest.menuText object supplies local
 ## Schema 2 submissions
 
 New submissions require input.json and six menuText fields: language, more, saved, saveError, reginald and expandedReginald. New glyph masks are declared in input.json and packaged under glyphs/. Existing schema 1 reference packs can still be checked and previously packaged ZIPs received. Use `python author.py upgrade --locale CODE` on an older working pack before creating a new submission. See [native menus and input](menu-and-keyboard.md).
+
+The optional manifest field `clockFormat` selects `12h` or `24h` for the bag clock in this language. See [the engine guide](engine-guide.md#bag-clock).

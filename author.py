@@ -104,6 +104,7 @@ def main():
     a.add_argument('--name',required=True)
     a.add_argument('--credit',required=True,action='append')
     a.add_argument('--rights',required=True)
+    a.add_argument('--clock-format',choices=['12h','24h'],help='Bag clock format for this language')
     a.add_argument('--alphabet',help='Required lower-case typing alphabet for a custom locale')
     a=sub.add_parser('reference');a.add_argument('--profile',choices=['en','it','base'],required=True)
     a=sub.add_parser('lookup');a.add_argument('id');a.add_argument('--profile',choices=['en','it','base'],default='en')
@@ -202,6 +203,7 @@ def main():
             worklist=['id\ttext']+[line for line in lines if line.startswith(feature_prefixes)]
             (staged/'reginald-worklist.tsv').write_bytes(('\n'.join(worklist)+'\n').encode())
             m.update(locale=args.locale,displayName=args.name,credits=args.credit,rightsNotes=args.rights)
+            m['clockFormat']=args.clock_format or ('24h' if tag=='it' else '12h')
             manifest.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
             check=subprocess.run(['node',ROOT/'validate.mjs',staged/'pack',staged/'catalog.json'],capture_output=True,text=True,encoding='utf8')
             report=json.loads(check.stdout)

@@ -102,6 +102,7 @@ def scan(source,tools,pack=None,output=None,preview=None,requested=None,extra_mo
     entries=[];applied=set();seen=set();layout_rows=[]
     supplied = {p.stem for p in (pack/'art').glob('*.png')} if pack else set()
     translated={}
+    use_24h = bool(pack and (pack/"manifest.json").is_file() and json.loads((pack/"manifest.json").read_bytes()).get("clockFormat") == "24h")
     if pack:
         for line in (pack/'strings.tsv').read_text(encoding='utf8').splitlines()[1:]:
             id,value=line.split('\t',1)
@@ -221,7 +222,12 @@ def scan(source,tools,pack=None,output=None,preview=None,requested=None,extra_mo
             subchanges={}
             for inner,raw in textures.items():
                 if inner.endswith('.bclyt'):
-                    layout=bytearray(raw);occurrences={}
+                    if use_24h and rel=='romfs/ui/menu_pc_action.tarc' and inner=='blyt/pc_action_bg_00.bclyt':
+                        from pack_clock import set_layout
+                        layout=set_layout(raw,bclyt)
+                    else:
+                        layout=bytearray(raw)
+                    occurrences={}
                     for pos,pane,text,capacity in bclyt.texts(raw):
                         ordinal=occurrences.get(pane,0);occurrences[pane]=ordinal+1
                         if not text.strip():continue

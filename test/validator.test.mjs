@@ -67,3 +67,11 @@ test('schema 2 requires all title and Reginald labels',t=>assert.match(inputFixt
 test('drawing a Cyrillic glyph alone does not provide a typing key',t=>assert.match(inputFixture(t,p=>edit(p,'input.json',s=>JSON.stringify({...JSON.parse(s),alphabet:'Ж'}))).join(),/No input key for Ж/));
 test('custom keyboard validates exactly five rows and ten BMP keys',t=>assert.match(inputFixture(t,p=>edit(p,'input.json',s=>JSON.stringify({...JSON.parse(s),keyboard:{mode:'custom',upper:['ABC'],lower:['abc']}}))).join(),/five rows/));
 test('an unassigned private-use key is rejected',t=>assert.match(inputFixture(t,p=>edit(p,'input.json',s=>JSON.stringify({...JSON.parse(s),alphabet:'\uE100'}))).join(),/Invalid input/));
+
+test('checks the optional native bag clock format', t => {
+ for(const clockFormat of ['12h','24h','25h']){
+  const errors=run(t,p=>edit(p,'manifest.json',s=>JSON.stringify({...JSON.parse(s),clockFormat})));
+  if(clockFormat==='25h')assert.ok(errors.some(message=>message.includes('clockFormat')));
+  else assert.deepEqual(errors,[]);
+ }
+});

@@ -41,6 +41,12 @@ RomFS/script.tarc contains EVSC event records and actor scripts. The event and a
 - The three supported common.tarc tables are MenuString, ItemSlotWindowMessageData and GameCoinShop. The table contains a UTF-16 pool and relocated pointers in records. The compiler rebuilds the pool, preserves non-pointer fields, relocates each pointer and updates the table header. table IDs retain the row and field within that table.
 - code.ui IDs represent reviewed string loads in the common executable. The preview builder verifies the reference fingerprints and writes the submitted string through the maintainer adapter. Contributors supply text within its limit. The four shop-results strings have independent targets. Mail and player-shop labels include their full prefixes and player identifiers. Keep <X1> in the mail sender caption. It restores the six native placeholder circles. For the unit suffix, check both the empty-caption and character-table contexts. The qualification record identifies the two remaining unverified literal copies.
 
+## Bag clock
+
+Set `clockFormat` in the pack manifest to `12h` or `24h`. You can also pass `--clock-format 24h` to `author.py start`. The English and Japanese references display a 12-hour clock. The Italian release displays 24-hour time. Existing contributor packs without this field use the English reference format.
+
+The builder sets the hour calculation and the seven time panes in `menu_pc_action.tarc` together. The 24-hour layout hides the AM/PM markers and positions the digits using the Italian release geometry. Check noon and an evening time in the bag after switching languages. The gameplay schedule uses the same hours in both formats.
+
 ## Downloadable items and shops
 
 The English feature profile supplies 147 item archives, 24 shops and one mall under `romfs/content`. The contributor catalog includes 246 fixed text fields in these files. Search for `term.dlc.item.6500.name` to find an item name. The inventory table also has a record numbered 6500 with placeholder wording. Edit the DLC record for the downloadable item.

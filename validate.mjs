@@ -54,8 +54,9 @@ export function validate(pack,cat){
  try{
   names=dir(pack);for(const n of names) if(!['manifest.json','strings.tsv','art','terminology.tsv','input.json','glyphs'].includes(n)) errors.push('Unexpected pack entry: '+n);
   m=JSON.parse(utf8(file(join(pack,'manifest.json'),262144)));
-  if(!keys(m,['schema','game','locale','displayName','catalogSha256','credits','rightsNotes'],['termForms','menuText'])||![1,2].includes(m.schema)||m.game!==GAME||
+  if(!keys(m,['schema','game','locale','displayName','catalogSha256','credits','rightsNotes'],['termForms','menuText','clockFormat'])||![1,2].includes(m.schema)||m.game!==GAME||
      !str(m.locale)||Intl.getCanonicalLocales(m.locale)[0]!==m.locale||!str(m.displayName)||!str(m.rightsNotes)||!Array.isArray(m.credits)||!m.credits.length||!m.credits.every(str)) throw Error('invalid manifest');
+  if('clockFormat' in m && !['12h','24h'].includes(m.clockFormat))throw Error('clockFormat must be 12h or 24h');
   if(m.schema===2&&!('menuText' in m))throw Error('menuText is required for a new language pack');
   if(m.schema===1&&(names.includes('input.json')||names.includes('glyphs')))throw Error('Use schema 2 for keyboard and font changes');
   if('menuText' in m && (!keys(m.menuText,m.schema===2?['language','more','saved','saveError','reginald','expandedReginald']:['language','more','saved','saveError'])||!Object.values(m.menuText).every(x=>str(x)&&x===x.normalize('NFC')&&!/[\u0000-\u001f]/u.test(x)))) throw Error('invalid menuText');

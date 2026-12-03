@@ -81,6 +81,9 @@ def preview(workspace, packroot, program, output):
         mapping=json.loads((workspace/'code-text.json').read_text('utf8'))
         strings=json.loads((work/'overlay/code-text.json').read_text('utf8'))
         code,header=patch_labels((ref/'exefs/code.bin').read_bytes(),(ref/'exheader.bin').read_bytes(),mapping,strings)
+        from pack_clock import install as install_clock
+        manifest=json.loads((packroot/'pack/manifest.json').read_bytes())
+        code=install_clock(code,[manifest.get('clockFormat','12h')])
         if (packroot/'pack/input.json').is_file():
             from pack_typography import install_keyboards
             keyboard=json.loads((packroot/'pack/input.json').read_text(encoding='utf8'))['keyboard']

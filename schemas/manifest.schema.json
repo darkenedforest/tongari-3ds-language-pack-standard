@@ -96,6 +96,12 @@
           "minLength": 1
         }
       }
+    },
+    "clockFormat": {
+      "enum": [
+        "12h",
+        "24h"
+      ]
     }
   },
   "allOf": [
