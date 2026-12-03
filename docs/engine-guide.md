@@ -41,6 +41,20 @@ RomFS/script.tarc contains EVSC event records and actor scripts. The event and a
 - The three supported common.tarc tables are MenuString, ItemSlotWindowMessageData and GameCoinShop. The table contains a UTF-16 pool and relocated pointers in records. The compiler rebuilds the pool, preserves non-pointer fields, relocates each pointer and updates the table header. table IDs retain the row and field within that table.
 - code.ui IDs represent reviewed string loads in the common executable. The preview builder verifies the reference fingerprints and writes the submitted string through the maintainer adapter. Contributors supply text within its limit. The four shop-results strings have independent targets. Mail and player-shop labels include their full prefixes and player identifiers. Keep <X1> in the mail sender caption. It restores the six native placeholder circles. For the unit suffix, check both the empty-caption and character-table contexts. The qualification record identifies the two remaining unverified literal copies.
 
+## Shared gameplay and the Expanded Reginald menu
+
+The browser offers one gameplay checkbox. Every installed language uses the same event program for the selected build. Contributors translate the associated dialogue, choices and button artwork. They can inspect the English, Italian and cartridge reference profiles independently.
+
+| Surface | Standard build | Expanded Reginald menu |
+| --- | --- | --- |
+| Dorm menu, schedules and travel | Original menu routes, doors, spells and teacher schedules | English 1.5 Town Magic and lesson-help routes. The menu controls travel, shop hours and class hours. Italian 1.9 used unconditional changes to seven door events. The merged option uses the common engine’s conditional doors. |
+| Money, bonds, restocking, materials | Original gameplay hooks | Shared convenience hooks and localized menu choices |
+| Hold B during dialogue | Original newly pressed input | Holding B requests fast text. The native typewriter input was exercised with held and newly pressed buttons. |
+| Gifts, relationships and the English story edit | Events 105003, 128080 and 159010 use the English release records. The gift and relationship changes are shared with the Italian release. | Same records |
+| Built-in downloads | English-added downloadable items, shops and mall are available on the common engine | Same content |
+
+The event comparison covers all 3,811 IDs seen in the pinned releases. There are 3,736 stock events, 61 shared changes, two English-only changes and 12 differences between the translations. The standard output contains 3,778 records. Expanded contains 3,811. Both outputs were re-extracted and compared record by record, along with all companion archive members and 14 native option-hook words. The Japanese-only standard recipe returns the original cartridge and uses its original content. Physical-console playthroughs of individual options remain a separate check.
+
 ## Bag clock
 
 Set `clockFormat` in the pack manifest to `12h` or `24h`. You can also pass `--clock-format 24h` to `author.py start`. The English and Japanese references display a 12-hour clock. The Italian release displays 24-hour time. Existing contributor packs without this field use the English reference format.
