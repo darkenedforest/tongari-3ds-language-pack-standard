@@ -1,0 +1,271 @@
+[
+  {
+    "id": "code.ui.f118f72f61f3e422",
+    "refs": [],
+    "adr": [
+      [
+        2129720,
+        3796254740
+      ],
+      [
+        2131436,
+        3796197396
+      ],
+      [
+        2132688,
+        3796324372
+      ],
+      [
+        2133064,
+        3796258836
+      ]
+    ],
+    "baseOffset": 4536704,
+    "source": 5318790,
+    "italian": 4540800,
+    "enHash": "e49ac8653d1ef68feae4913fc39fb5e8a01f4041d1ab013271ca7985d96b90f6",
+    "itHash": "818430b5bbd08cc72e51c546a2fe3be75fef2f143b6f7d32f8544802a6b993f7",
+    "itBytes": 6,
+    "legacyAddress": "0x553980",
+    "repairEnglish": true
+  },
+  {
+    "id": "code.ui.78357c965962fc07",
+    "refs": [],
+    "adr": [
+      [
+        2129716,
+        3796246540
+      ],
+      [
+        2131432,
+        3796176908
+      ],
+      [
+        2132684,
+        3796307980
+      ],
+      [
+        2133060,
+        3796238348
+      ]
+    ],
+    "baseOffset": 4536712,
+    "source": 5318800,
+    "italian": 4540808,
+    "enHash": "d5850afe276d44ad8563f7d639448b405c1859ee726d053a4bb9bf5e5c13b967",
+    "itHash": "53d1ab536afb7f18a4797bc878cc4c32974b16a8a934755f816b52de503b8cae",
+    "itBytes": 10,
+    "legacyAddress": "0x553988",
+    "repairEnglish": true
+  },
+  {
+    "id": "code.ui.08cb5c4d60383d38",
+    "refs": [],
+    "adr": [
+      [
+        2129704,
+        3795935240
+      ],
+      [
+        2131424,
+        3795865608
+      ],
+      [
+        2132676,
+        3796004872
+      ],
+      [
+        2133052,
+        3795935240
+      ]
+    ],
+    "baseOffset": 4536724,
+    "source": 5318810,
+    "italian": 4540820,
+    "enHash": "0c45c5a509b4c40c72f55223c5f008e7552a79f41ee0ee4754de77795f912c72",
+    "itHash": "b235485b7bd2cc4d869871fff04bad5f4a8bbdd7bcf0dfea83e372e2f020bede",
+    "itBytes": 6,
+    "legacyAddress": "0x553994",
+    "repairEnglish": true
+  },
+  {
+    "id": "code.ui.f7cde50ccd09ff96",
+    "refs": [
+      [
+        754404,
+        6367416
+      ]
+    ],
+    "adr": [],
+    "baseOffset": 4546896,
+    "source": 5318840,
+    "italian": 4550992,
+    "enHash": "353543ac5f0f3013f323ae969b0e0e51516c988f912d9906fe5b22a734d04812",
+    "itHash": "4fe7934e4042fc8a1638c0a6e00523ca3e64bed29fdfcea820eb34d9b21123f5",
+    "itBytes": 20,
+    "legacyAddress": "0x556164",
+    "placeholder": "\u25cb\u25cb\u25cb\u25cb\u25cb\u25cb"
+  },
+  {
+    "id": "code.ui.b62fda550e527556",
+    "refs": [
+      [
+        2200220,
+        6367452
+      ]
+    ],
+    "adr": [],
+    "baseOffset": 4546928,
+    "source": 5318876,
+    "italian": 4551024,
+    "enHash": "d87f5e23104e75e33ca9d248a4cafbcc08b472bdcff82fbc8347aaf1c33cfcca",
+    "itHash": "852068f32fec5a66f947acf8f2b71a559cfe653a9b190ce5fd2eaabdefe80eb2",
+    "itBytes": 14,
+    "legacyAddress": "0x556174"
+  },
+  {
+    "id": "code.ui.7587c4dd99b1fc4f",
+    "refs": [
+      [
+        4512184,
+        6367600
+      ]
+    ],
+    "adr": [],
+    "baseOffset": 4732908,
+    "source": 5319024,
+    "italian": 4737024,
+    "enHash": "7ad2d9abc407c5b242585bed5efed7cbf307b947e1194c01fcbcd81d8a091469",
+    "itHash": "38499ea5fbf4059309b48efa994f18c9fec5eef39451218fa168e387227d37b5",
+    "itBytes": 4,
+    "legacyAddress": "0x5837f0"
+  },
+  {
+    "id": "code.ui.effbc9d595f94817",
+    "refs": [
+      [
+        4512188,
+        6367620
+      ]
+    ],
+    "adr": [],
+    "baseOffset": 4732920,
+    "source": 5319044,
+    "italian": 4737036,
+    "enHash": "35a09cc8b797f5f786162e87bf2da5d3008d360276664fa5390ddc882d1f6d53",
+    "itHash": "375f4d03f2513ff552bd827cab40ed0b86587deca47e71b113834a75c5610580",
+    "itBytes": 4,
+    "legacyAddress": "0x5837fc"
+  },
+  {
+    "id": "code.ui.d57606fd5d03aae7",
+    "refs": [
+      [
+        4512192,
+        6367640
+      ]
+    ],
+    "adr": [],
+    "baseOffset": 4732932,
+    "source": 5319064,
+    "italian": 4737048,
+    "enHash": "739ee5d231789b795362a1edf6ea9913b12a55de6d424828d60f311f851d8505",
+    "itHash": "74c07d4e77cc1a3883a32d03fe4904a63db5a9da2115a7cb927e8299965fdd58",
+    "itBytes": 4,
+    "legacyAddress": "0x583808"
+  },
+  {
+    "id": "code.ui.ad73f7652cd687bc",
+    "refs": [
+      [
+        4512196,
+        6367660
+      ]
+    ],
+    "adr": [],
+    "baseOffset": 4732944,
+    "source": 5319084,
+    "italian": 4737060,
+    "enHash": "d65b7850326df7baa6905e761c531e854681a4c9dcdca149fd4c41e9d07c887b",
+    "itHash": "9211c0ff3bfdaa9748c8d4fd68954dd31e4e3d190f295e47687bfd6919ae69b9",
+    "itBytes": 4,
+    "legacyAddress": "0x583814"
+  },
+  {
+    "id": "code.ui.7d166136484f39d0",
+    "refs": [
+      [
+        4525876,
+        6368718
+      ]
+    ],
+    "adr": [],
+    "baseOffset": 4733572,
+    "source": 5320142,
+    "italian": 4737688,
+    "enHash": "268e850e340b8afdfca2300ebb110458c858f9fc2700a2ed3362924b0a202abb",
+    "itHash": "7990097094acd90d6ba64dda3131b18265d63d111f9823677105e6d7a9060904",
+    "itBytes": 16,
+    "legacyAddress": "0x583a84"
+  },
+  {
+    "id": "code.ui.e5bdff16c78faa82",
+    "refs": [
+      [
+        4525972,
+        5799888
+      ]
+    ],
+    "adr": [],
+    "baseOffset": 4733880,
+    "source": 4751312,
+    "italian": 4753340,
+    "enHash": "8363ee484cc8325ec8b817953354dc171a93232dea112690864d36c4dd4a3d06",
+    "itHash": "fc3bbbc31def094e005632e87639c4c7ab8cb5b967f22900503fedf56b0d15bd",
+    "itBytes": 8,
+    "legacyAddress": "0x583bb8"
+  },
+  {
+    "id": "code.ui.e7abed15b55924d3",
+    "refs": [
+      [
+        4546880,
+        6371250
+      ]
+    ],
+    "adr": [],
+    "baseOffset": 4735358,
+    "source": 5322674,
+    "italian": 4739474,
+    "enHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "itHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "itBytes": 0,
+    "legacyAddress": "0x58417e"
+  },
+  {
+    "id": "code.ui.f95acededeb833b2",
+    "refs": [
+      [
+        4833288,
+        5783934
+      ],
+      [
+        4834872,
+        5783934
+      ],
+      [
+        4835400,
+        5783934
+      ]
+    ],
+    "adr": [],
+    "baseOffset": 4735358,
+    "source": 4735358,
+    "italian": 4739474,
+    "enHash": "6e3fbb7d20a3d0bfdaed944de60dc4739ca0782555b7c7ee86781b338e71a9a1",
+    "itHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "itBytes": 0,
+    "legacyAddress": "0x58417e"
+  }
+]

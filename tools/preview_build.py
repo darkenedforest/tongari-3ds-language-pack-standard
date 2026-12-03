@@ -22,8 +22,8 @@ def patch_labels(code, header, mapping, strings):
         stop = original
         while code[stop:stop+2] != bytes(2):
             stop += 2
-        value = strings[target['id']].encode('utf-16le')
-        if value == code[original:stop]:
+        value = (strings.get(target['id'], code[original:stop].decode('utf-16le')) if target.get('legacyAddress') else strings[target['id']]).encode('utf-16le')
+        if value == code[original:stop] and not target.get('repairEnglish'):
             continue
         if len(value) > max(stop-original, target['itBytes']):
             raise ValueError('Published text capacity exceeded: ' + target['id'])

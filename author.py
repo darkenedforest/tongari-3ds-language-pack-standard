@@ -128,11 +128,20 @@ def main():
     w=args.workspace.resolve()
     if args.command=='prepare': return prepare(w,args)
     state=json.loads((w/'reference.json').read_text('utf8'))
-    os.environ['TONGARI_CODE_MAP']=str(w/'code-text.json')
+    code_map=w/'code-text.json'
+    if json.loads(code_map.read_bytes()).get('otherLegacyTargets') == 14:
+        import runpy
+        extend=runpy.run_path(str(ROOT/'tools/map-code-text.py'))['extend_mapping']
+        updated=extend(json.loads(code_map.read_bytes()))
+        with tempfile.TemporaryDirectory(prefix='refresh-map-',dir=w) as tmp:
+            current=Path(tmp)/'code-text.json'
+            current.write_text(json.dumps(updated,indent=2)+'\n',encoding='utf8')
+            os.replace(current,code_map)
+    os.environ['TONGARI_CODE_MAP']=str(code_map)
     def reference(profile):
         generator=hashlib.sha256()
         inputs=sorted((ROOT/'tools').glob('*.mjs'))+sorted((ROOT/'tools').glob('*.py'))
-        inputs += [ROOT/'validate.mjs',ROOT/'docs/reference-term-links.json',ROOT/'docs/inventory.json',ROOT/'docs/tarc-inventory-verified.json']
+        inputs += [ROOT/'docs/code-text-additions.json',ROOT/'validate.mjs',ROOT/'docs/reference-term-links.json',ROOT/'docs/inventory.json',ROOT/'docs/tarc-inventory-verified.json']
         for source in inputs:
             generator.update(source.name.encode()+b'\0'+source.read_bytes().replace(b'\r\n',b'\n'))
         target=w/'catalogs'/generator.hexdigest()[:16]/profile

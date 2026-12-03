@@ -6,6 +6,24 @@ def utf16(b,p):
     end=p
     while end+2<=len(b) and b[end:end+2]!=b'\0\0':end+=2
     return b[p:end]
+def extend_mapping(mapping):
+    additions = json.loads((Path(__file__).resolve().parents[1]/'docs/code-text-additions.json').read_bytes())
+    known = {r['id'] for r in mapping['targets']}
+    if all(r['id'] in known for r in additions):
+        return mapping
+    resolved = {r['legacyAddress'] for r in additions}
+    if not resolved.issubset(mapping['unresolvedBaseAddresses']) or any(r['id'] in known for r in additions):
+        raise ValueError('Unexpected legacy executable map')
+    claimed = {pos for row in mapping['targets'] for pos,_ in row['refs']+row['adr']}
+    for row in additions:
+        for pos,_ in row['refs']+row['adr']:
+            if pos in claimed:raise ValueError('Overlapping executable label site')
+            claimed.add(pos)
+    mapping['targets'].extend(additions)
+    mapping['unresolvedBaseAddresses'] = [p for p in mapping['unresolvedBaseAddresses'] if p not in resolved]
+    mapping['otherLegacyTargets'] = len(mapping['unresolvedBaseAddresses'])
+    return mapping
+
 def mapping(local,tsv):
     raw=tsv.read_bytes()
     if sha(raw)!='44106943892e9635b04a61e274293e17781b7ba6849d1f1852884799be4f37ef':raise ValueError('Wrong upstream code catalog')
@@ -42,7 +60,7 @@ def mapping(local,tsv):
             unresolved.append(row[0]);continue
         claimed.update(k for k,_ in refs)
         result.append(dict(id='code.ui.'+sha(jp+slot.to_bytes(4,'little'))[:16],refs=refs,adr=sites,baseOffset=slot,source=source,italian=match,enHash=sha(text),itHash=sha(want),itBytes=len(want)))
-    return {'sourceCommit':'b6187bc5ede2a368a6de0d75f51cc5da47b71cf2','targets':result,'otherLegacyTargets':len(unresolved),'unresolvedBaseAddresses':unresolved}
+    return extend_mapping({'sourceCommit':'b6187bc5ede2a368a6de0d75f51cc5da47b71cf2','targets':result,'otherLegacyTargets':len(unresolved),'unresolvedBaseAddresses':unresolved})
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('extracts',type=Path);p.add_argument('tsv',type=Path);args=p.parse_args()
     print(json.dumps(mapping(args.extracts,args.tsv),indent=2))

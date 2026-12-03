@@ -12,9 +12,13 @@ const values=mode==='compile'?new Map(fs.readFileSync(path.join(folder,'strings.
 const entries=[],rows=[];
 const inventory=JSON.parse(fs.readFileSync(new URL('../docs/inventory.json',import.meta.url)));
 const sha=b=>createHash('sha256').update(b).digest('hex');
-function field(id,surface,bytes,max,nullable=false){
+function field(id,surface,bytes,max,nullable=false,placeholder){
  if(!bytes.length && !nullable)return bytes;
- const {value,slots}=tokenize(bytes);
+ let {value,slots}=tokenize(bytes);
+ if(placeholder){
+  if(slots.length || value.split(placeholder).length!==2)throw Error('Unexpected native placeholder: '+id);
+  slots=[placeholder];value=value.replace(placeholder,'<X1>');
+ }
  entries.push({id,kind:'text',surface,required:true,controls:slots.map((_,i)=>'<X'+(i+1)+'>'),orderedControls:true,...(nullable && !slots.length?{allowEmpty:true}:{}),...(max?{maxCodePoints:max}:{})});
  rows.push(id+'\t'+value.replaceAll('\\','\\\\').replaceAll('\n','\\n')+'\n');
  if(!values)return bytes;
@@ -173,11 +177,13 @@ const code=fs.readFileSync(path.join(root,'exefs/code.bin'));
 const codeRow=inventory.changes.find(r=>r.path==='exefs/code.bin'),profile=['base','en','it'].find(k=>codeRow[k].sha256===sha(code));
 if(!profile)throw Error('Executable profile mismatch');
 const labels={};
+const extendedCodeAssigned = !assigned || mapping.targets.some(t=>t.legacyAddress && assigned.some(e=>e.id===t.id));
 for(const target of mapping.targets){
+ if(target.legacyAddress && !extendedCodeAssigned)continue;
  const start=profile==='en'?target.source:profile==='it'?target.italian:target.baseOffset;
  const end=profile==='it'?start+target.itBytes:stringEnd(code,start,code.length);
  const original=code.subarray(start,end);
- const raw=field(target.id,'code.ui',original,Math.max(target.itBytes,original.length,2)/2,target.itBytes===0);
+ const raw=field(target.id,'code.ui',original,Math.max(target.itBytes,original.length,2)/2,target.itBytes===0,target.placeholder);
  if(values)labels[target.id]=raw.toString('utf16le');
 }
 if(mode==='compile')fs.writeFileSync(path.join(out,'code-text.json'),JSON.stringify(labels),{flag:'wx'});
