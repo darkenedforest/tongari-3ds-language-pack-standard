@@ -64,6 +64,28 @@ def load_face(tbaf,reader,archive,name):
     m=next(m for m in tbaf.parse(archive.read_bytes()) if m['name']==name+'.bcfnt')
     return reader.Bcfnt(tbaf.decompress(m['data']) if m['comp'] else m['data'])
 
+def remove_blank_mappings(face, removing, reader):
+    # Rebuild the trailing CMAP chain as one sorted scan. Other character
+    # mappings retain their exact glyph IDs, including aliases of blank cells.
+    start=min(o-8 for o,*_ in face.cmaps)
+    pos=start
+    for addr,*_ in face.cmaps:
+        if addr-8!=pos or face.data[pos:pos+4]!=b'CMAP':
+            raise ValueError('Non-contiguous native CMAP blocks')
+        pos+=struct.unpack_from('<I',face.data,pos+4)[0]
+    if pos!=len(face.data):raise ValueError('Unexpected data after the font map')
+    saved={c:g for c,g in face.cmap.items() if c not in removing}
+    body=struct.pack('<HHHHIH',0,0xffff,2,0,0,len(saved))
+    body+=b''.join(struct.pack('<HH',c,g) for c,g in sorted(saved.items()))
+    body+=bytes((-len(body)-8)%4)
+    output=bytearray(face.data[:start])+b'CMAP'+struct.pack('<I',len(body)+8)+body
+    struct.pack_into('<I',output,face.finf_off+24,start+8)
+    struct.pack_into('<II',output,12,len(output),face.nblocks-len(face.cmaps)+1)
+    trimmed=reader.Bcfnt(bytes(output))
+    if trimmed.cmap!=saved:raise ValueError('Font map changed unrelated characters')
+    return trimmed
+
+
 def compile_fonts(source,pack,output,tools,assets,work,required):
     reader,patcher=font_readers(work);tbaf=tools[0]
     spec=json.loads((pack/'input.json').read_text('utf8')) if pack is not None else {'glyphs':{}}
@@ -72,13 +94,17 @@ def compile_fonts(source,pack,output,tools,assets,work,required):
     donor=load_face(tbaf,reader,source/'romfs/ui/menu_acceptable_use_policy.tarc','LC_full')
     donor_sheets=[donor.sheet_pixels(i) for i in range(donor.nsheets)]
     changes={}
+    fallbacks=json.loads(Path(__file__).with_name('fallback-glyphs.json').read_bytes())
     for m in assets.members(raw):
         if m['name'] not in {n+'.bcfnt' for n in FAMILIES}:continue
         face=reader.Bcfnt(tbaf.decompress(m['data']) if m['comp'] else m['data'])
-        add={}
+        add={};replace=set()
+        sheets=[face.sheet_pixels(i) for i in range(face.nsheets)]
         for char in sorted(required):
             point=ord(char)
-            if point in face.cmap:continue
+            if point in face.cmap:
+                if char.isspace() or any(byte&15 for row in face.glyph_cell(face.cmap[point],sheets) for byte in row):continue
+                replace.add(point)
             key=f'U{point:04X}'
             if key in spec['glyphs']:
                 with Image.open(pack/'glyphs'/(key+'.png')) as image:
@@ -91,17 +117,37 @@ def compile_fonts(source,pack,output,tools,assets,work,required):
                 glyph=donor.cmap[point];width=donor.widths.get(glyph,(None,None,donor.default_width))[2]
                 pixels=donor.glyph_cell(glyph,donor_sheets)
                 mask=Image.frombytes('L',(donor.cell_w,donor.cell_h),bytes((n&15)*17 for row in pixels for n in row))
-            else:raise ValueError('Provide an authored glyph mask for '+key)
-            if mask.getbbox() is None and not char.isspace():raise ValueError('Blank glyph '+key)
+            else:
+                mask=Image.new('L',(donor.cell_w,donor.cell_h))
+            if mask.getbbox() is None and key in fallbacks and key not in spec['glyphs']:
+                x,y,w,h=fallbacks[key]['rect']
+                mask.paste(255,(x,y,x+w,y+h));width=tuple(fallbacks[key]['metrics'])
+            if mask.getbbox() is None and not char.isspace():
+                if key in spec['glyphs']:raise ValueError('Blank authored glyph '+key)
+                raise ValueError('Provide an authored glyph mask for '+key)
             sx=face.cell_w/donor.cell_w;sy=face.cell_h/donor.cell_h
             scaled=mask.resize((face.cell_w,face.cell_h),Image.Resampling.NEAREST)
-            cell=Image.new('L',scaled.size);cell.paste(scaled,(0,face.baseline-round(donor.baseline*sy)))
+            top=face.baseline-round(donor.baseline*sy)
+            cell=Image.new('L',scaled.size);cell.paste(scaled,(0,top))
+            if not char.isspace() and cell.getextrema()[1]<9:
+                # Downsampling a one-pixel stroke can miss it entirely. Area
+                # sampling keeps its coverage, including on the smallest face.
+                scaled=mask.resize((face.cell_w,face.cell_h),Image.Resampling.BOX)
+                bounds=scaled.getbbox()
+                if not bounds:raise ValueError('Glyph has no scaled ink: '+key)
+                top=max(-bounds[1],min(top,face.cell_h-bounds[3]))
+                cell=Image.new('L',scaled.size);cell.paste(scaled,(0,top))
+                if cell.getextrema()[1]<9:raise ValueError('Glyph has no visible native ink: '+key)
             data=cell.tobytes()
             pixels=[bytes((0xf0|round(v/17)) for v in data[y*face.cell_w:(y+1)*face.cell_w]) for y in range(face.cell_h)]
             metrics=(round(width[0]*sx),min(face.cell_w,max(1,round(width[1]*sx))),max(1,round(width[2]*sx)))
             add[char]=(pixels,metrics)
         if add:
+            original=face
+            if replace:face=remove_blank_mappings(face,replace,reader)
             built,_=patcher.patch(face,add);verify=reader.Bcfnt(built)
+            if any(verify.cmap.get(c)!=g for c,g in original.cmap.items() if c not in replace):
+                raise ValueError('Font repair changed a neighboring mapping')
             for char,(pixels,width) in add.items():
                 idx=verify.cmap[ord(char)]
                 if verify.widths[idx][2]!=width or verify.glyph_cell(idx)!=pixels:raise ValueError('Glyph replay failed '+char)

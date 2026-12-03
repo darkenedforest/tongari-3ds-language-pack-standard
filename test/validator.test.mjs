@@ -67,6 +67,12 @@ test('schema 2 requires all title and Reginald labels',t=>assert.match(inputFixt
 test('drawing a Cyrillic glyph alone does not provide a typing key',t=>assert.match(inputFixture(t,p=>edit(p,'input.json',s=>JSON.stringify({...JSON.parse(s),alphabet:'Ж'}))).join(),/No input key for Ж/));
 test('custom keyboard validates exactly five rows and ten BMP keys',t=>assert.match(inputFixture(t,p=>edit(p,'input.json',s=>JSON.stringify({...JSON.parse(s),keyboard:{mode:'custom',upper:['ABC'],lower:['abc']}}))).join(),/five rows/));
 test('an unassigned private-use key is rejected',t=>assert.match(inputFixture(t,p=>edit(p,'input.json',s=>JSON.stringify({...JSON.parse(s),alphabet:'\uE100'}))).join(),/Invalid input/));
+test('mapped donor cells with no ink require a mask, and inherited dash fallbacks work',t=>{
+ const errors=inputFixture(t,p=>edit(p,'input.json',s=>JSON.stringify({...JSON.parse(s),displayOnly:'«€–—·'})));
+ assert.ok(errors.some(e=>e.includes('U+AB')));
+ assert.ok(errors.some(e=>e.includes('U+20AC')));
+ assert.ok(!errors.some(e=>/U\+(2013|2014|B7)\b/.test(e)));
+});
 
 test('checks the optional native bag clock format', t => {
  for(const clockFormat of ['12h','24h','25h']){
