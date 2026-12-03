@@ -21,7 +21,7 @@ For artwork, use the real ID from catalog.json.
 
     python author.py image art.ID "my-reference.png" --profile en
 
-Create a rights-cleared same-size PNG and save it as packs/fr/pack/art/art.ID.png. Inspect dimensions, alpha, accent glyphs and margins. The compiler re-encodes the native format. Include localized title-menu labels in the optional manifest.menuText object with the keys language, more, saved and saveError. displayName is the autonym shown to players. Keep labels short enough for the existing native button.
+Create a rights-cleared same-size PNG and save it as packs/fr/pack/art/art.ID.png. Inspect dimensions, alpha, accent glyphs and margins. The compiler re-encodes the native format. Translate the six required schema 2 menuText fields and review the expanded-menu worklist. Run author.py input and author.py proof for the keyboard and button artwork. See [the input workflow](menu-and-keyboard.md). displayName is the autonym shown to players. Keep labels short enough for the existing native button.
 
 ## Check and playtest
 
@@ -38,4 +38,4 @@ Create QA.md next to catalog.json, with the build/profile, translated scope, kno
 
     python author.py deliver --locale fr
 
-The ZIP contains pack/manifest.json, pack/strings.tsv, optional pack/terminology.tsv and changed art, plus QA.md and a file-hash receipt. It excludes the catalog, glossary references, ROM and extracted files. If QA notes are absent, the receipt package identifies runtime QA as unrecorded. Attach the ZIP to the repository’s [submission form](https://github.com/darkenedforest/tongari-3ds-language-pack-standard/issues/new?template=language-pack.yml). The integration maintainer uses the independently generated catalog with the matching SHA-256 to receive it.
+The ZIP contains pack/manifest.json, pack/strings.tsv, pack/input.json, optional pack/terminology.tsv, declared glyph masks and changed art, plus QA.md and a file-hash receipt. It excludes the catalog, glossary references, ROM and extracted files. If QA notes are absent, the receipt package identifies runtime QA as unrecorded. Attach the ZIP to the repository’s [submission form](https://github.com/darkenedforest/tongari-3ds-language-pack-standard/issues/new?template=language-pack.yml). The integration maintainer uses the independently generated catalog with the matching SHA-256 to receive it.

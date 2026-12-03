@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path, PurePosixPath
 import shutil
 import stat
@@ -18,6 +19,7 @@ def validate(pack,catalog):
     return json.loads(check.stdout)
 def package(pack,catalog,qa,directory):
     report=validate(pack,catalog);manifest=json.loads((pack/'manifest.json').read_text('utf8'))
+    if manifest['schema']!=2:raise ValueError('New submissions require menu and keyboard metadata. Run author.py upgrade --locale LOCALE first.')
     directory.mkdir(exist_ok=True,parents=True)
     files=[p for p in sorted(pack.rglob('*')) if p.is_file()]
     hashes={'pack/'+p.relative_to(pack).as_posix():sha(p.read_bytes()) for p in files}
@@ -47,12 +49,12 @@ def receive(archive,catalog,destination):
     with tempfile.TemporaryDirectory(prefix='.receive-',dir=destination.parent) as td:
         root=Path(td)/'verified';root.mkdir()
         with zipfile.ZipFile(archive) as z:
-            entries=z.infolist();allowed={'submission.json','QA.md','pack/strings.tsv','pack/manifest.json','pack/terminology.tsv'}
+            entries=z.infolist();allowed={'submission.json','QA.md','pack/strings.tsv','pack/manifest.json','pack/terminology.tsv','pack/input.json'}
             trusted=catalog.read_bytes();schema=json.loads(trusted)
             allowed.update('pack/art/'+d['id']+'.png' for d in schema['entries'] if d['kind']=='image')
             seen=set()
             for e in entries:
-                if e.filename not in allowed or e.filename in seen or stat.S_ISLNK(e.external_attr>>16):raise ValueError('Unexpected or duplicate ZIP entry '+e.filename)
+                if (e.filename not in allowed and not re.fullmatch(r'pack/glyphs/U[0-9A-F]{4}\.png',e.filename)) or e.filename in seen or stat.S_ISLNK(e.external_attr>>16):raise ValueError('Unexpected or duplicate ZIP entry '+e.filename)
                 if e.file_size>16*1024*1024:raise ValueError('Oversized entry '+e.filename)
                 seen.add(e.filename)
             if not {'submission.json','QA.md','pack/manifest.json','pack/strings.tsv'}<=seen:raise ValueError('Incomplete submission')

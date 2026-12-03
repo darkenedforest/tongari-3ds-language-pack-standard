@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "alphabet",
+    "displayOnly",
+    "keyboard",
+    "glyphs"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "alphabet": {
+      "type": "string",
+      "minLength": 1
+    },
+    "displayOnly": {
+      "type": "string"
+    },
+    "keyboard": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode"
+          ],
+          "properties": {
+            "mode": {
+              "const": "inherit"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "upper",
+            "lower"
+          ],
+          "properties": {
+            "mode": {
+              "const": "custom"
+            },
+            "upper": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "items": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 10
+              }
+            },
+            "lower": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "items": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 10
+              }
+            }
+          }
+        }
+      ]
+    },
+    "glyphs": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^U[0-9A-F]{4}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "left",
+          "width",
+          "advance"
+        ],
+        "properties": {
+          "left": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "advance": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

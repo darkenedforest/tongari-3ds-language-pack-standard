@@ -1,3 +1,4 @@
+import {validateInput} from './tools/validate-input.mjs';
 import {readFileSync,readdirSync,lstatSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -32,7 +33,7 @@ function png(b){
  throw Error('invalid PNG chunks');
 }
 export function validate(pack,cat){
- const errors=[], defs=new Map(), values=new Map(), images=new Set();let c,m,names,catalogHash,pendingTerms=0;
+ const errors=[], defs=new Map(), values=new Map(), images=new Set();let c,m,names,catalogHash,pendingTerms=0,typography;
  try {
   const bytes=file(cat);catalogHash=createHash('sha256').update(bytes).digest('hex');c=JSON.parse(utf8(bytes));
   if(!keys(c,['schema','game','profile','entries'])||c.schema!==1||c.game!==GAME||!str(c.profile)||!Array.isArray(c.entries)||!c.entries.length) throw Error('invalid header');
@@ -51,11 +52,13 @@ export function validate(pack,cat){
   }
  }catch(e){return {errors:['Catalog: '+e.message]};}
  try{
-  names=dir(pack);for(const n of names) if(!['manifest.json','strings.tsv','art','terminology.tsv'].includes(n)) errors.push('Unexpected pack entry: '+n);
+  names=dir(pack);for(const n of names) if(!['manifest.json','strings.tsv','art','terminology.tsv','input.json','glyphs'].includes(n)) errors.push('Unexpected pack entry: '+n);
   m=JSON.parse(utf8(file(join(pack,'manifest.json'),262144)));
-  if(!keys(m,['schema','game','locale','displayName','catalogSha256','credits','rightsNotes'],['termForms','menuText'])||m.schema!==1||m.game!==GAME||
+  if(!keys(m,['schema','game','locale','displayName','catalogSha256','credits','rightsNotes'],['termForms','menuText'])||![1,2].includes(m.schema)||m.game!==GAME||
      !str(m.locale)||Intl.getCanonicalLocales(m.locale)[0]!==m.locale||!str(m.displayName)||!str(m.rightsNotes)||!Array.isArray(m.credits)||!m.credits.length||!m.credits.every(str)) throw Error('invalid manifest');
-  if('menuText' in m && (!keys(m.menuText,['language','more','saved','saveError'])||!Object.values(m.menuText).every(x=>str(x)&&x===x.normalize('NFC')&&!/[\u0000-\u001f]/u.test(x)))) throw Error('invalid menuText');
+  if(m.schema===2&&!('menuText' in m))throw Error('menuText is required for a new language pack');
+  if(m.schema===1&&(names.includes('input.json')||names.includes('glyphs')))throw Error('Use schema 2 for keyboard and font changes');
+  if('menuText' in m && (!keys(m.menuText,m.schema===2?['language','more','saved','saveError','reginald','expandedReginald']:['language','more','saved','saveError'])||!Object.values(m.menuText).every(x=>str(x)&&x===x.normalize('NFC')&&!/[\u0000-\u001f]/u.test(x)))) throw Error('invalid menuText');
   if(m.catalogSha256!==catalogHash) errors.push('Catalog SHA-256 mismatch');
   if(Object.hasOwn(m,'termForms')){
    if(!obj(m.termForms)) throw Error('invalid termForms');
@@ -126,7 +129,14 @@ export function validate(pack,cat){
   }
  }catch(e){errors.push('Art: '+e.message);}
  for(const [id,d] of defs)if(d.required&&!(d.kind==='text'?values:images).has(id))errors.push('Missing required target: '+id);
- return {locale:m.locale,profile:c.profile,textCount:values.size,artCount:images.size,targetCount:defs.size,pendingTerminology:pendingTerms,errors};
+ if(m.schema===2){
+  try{
+    typography=validateInput(pack,m,file,dir,png,errors,values);
+    const root=values.get('msg.32082.4');
+    if(root && root.split(/<X\d+>/u).filter(Boolean)[3]!==m.menuText.reginald)errors.push('Reginald caption differs from msg.32082.4');
+  }catch(e){errors.push('Input and fonts: '+e.message);}
+ }
+ return {locale:m.locale,profile:c.profile,textCount:values.size,artCount:images.size,targetCount:defs.size,pendingTerminology:pendingTerms,...(typography?{typography}:{}),errors};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
  if(process.argv.length!==4){console.error('Usage: node validate.mjs <pack> <catalog>');process.exitCode=2;}

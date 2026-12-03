@@ -14,7 +14,10 @@
   ],
   "properties": {
     "schema": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "game": {
       "const": "00040000000B4A00"
@@ -83,8 +86,64 @@
         "saveError": {
           "type": "string",
           "minLength": 1
+        },
+        "reginald": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expandedReginald": {
+          "type": "string",
+          "minLength": 1
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "menuText"
+        ],
+        "properties": {
+          "menuText": {
+            "required": [
+              "language",
+              "more",
+              "saved",
+              "saveError",
+              "reginald",
+              "expandedReginald"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "menuText": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "reginald"
+                  ]
+                },
+                {
+                  "required": [
+                    "expandedReginald"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
 }

@@ -235,4 +235,10 @@ def main():
             images,_=scan(args.source,tools,args.pack,args.output)
             catalog=json.loads((args.pack.parent/'catalog.json').read_text('utf8'))
             if [e for e in catalog['entries'] if e['kind']=='image' or e['id'].startswith('layout.')]!=images:raise ValueError('Image catalog differs from installed reference')
+            manifest=json.loads((args.pack/'manifest.json').read_text(encoding='utf8'))
+            if manifest['schema']==2:
+                from pack_typography import compile_fonts
+                standard=Path(os.environ.get('TONGARI_PACK_STANDARD',ROOT if (ROOT/'validate.mjs').exists() else ROOT.parent/'tongari-3ds-language-pack-standard'))
+                report=json.loads(subprocess.check_output(['node',standard/'validate.mjs',args.pack,args.pack.parent/'catalog.json'],encoding='utf8'))
+                compile_fonts(args.source,args.pack,args.output,tools,sys.modules[__name__],Path(tmp),set(report['typography']['required']))
 if __name__=='__main__':main()

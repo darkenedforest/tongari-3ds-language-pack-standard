@@ -81,6 +81,10 @@ def preview(workspace, packroot, program, output):
         mapping=json.loads((workspace/'code-text.json').read_text('utf8'))
         strings=json.loads((work/'overlay/code-text.json').read_text('utf8'))
         code,header=patch_labels((ref/'exefs/code.bin').read_bytes(),(ref/'exheader.bin').read_bytes(),mapping,strings)
+        if (packroot/'pack/input.json').is_file():
+            from pack_typography import install_keyboards
+            keyboard=json.loads((packroot/'pack/input.json').read_text(encoding='utf8'))['keyboard']
+            code,header=install_keyboards(code,header,[keyboard])
         (work/'exefs/code.bin').write_bytes(code)
         (work/'exheader.bin').write_bytes(header)
         run(program,'-xt017f','cci','original.cxi','manual.cfa','update.cfa',rom,'--header','ncsd.bin')

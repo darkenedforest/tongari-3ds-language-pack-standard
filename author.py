@@ -87,6 +87,9 @@ def prepare(w, args):
     print(w)
 
 def main():
+    # Windows pipes can otherwise default to an encoding without this locale's alphabet.
+    for stream in (sys.stdout,sys.stderr):
+        if hasattr(stream,'reconfigure'):stream.reconfigure(encoding='utf8')
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--workspace', type=Path, default=ROOT/'private/reference')
     sub = p.add_subparsers(dest='command', required=True)
@@ -101,6 +104,7 @@ def main():
     a.add_argument('--name',required=True)
     a.add_argument('--credit',required=True,action='append')
     a.add_argument('--rights',required=True)
+    a.add_argument('--alphabet',help='Required lower-case typing alphabet for a custom locale')
     a=sub.add_parser('reference');a.add_argument('--profile',choices=['en','it','base'],required=True)
     a=sub.add_parser('lookup');a.add_argument('id');a.add_argument('--profile',choices=['en','it','base'],default='en')
     for cmd in ('explain','image'):
@@ -108,9 +112,12 @@ def main():
         a.add_argument('id')
         a.add_argument('--profile', choices=['en','it','base'],default='en')
         if cmd=='image': a.add_argument('output',type=Path)
-    for cmd in ('check','build','deliver'):
+    for cmd in ('check','build','deliver','input','proof','upgrade'):
         a=sub.add_parser(cmd)
         a.add_argument('--locale',required=True)
+        if cmd=='upgrade':a.add_argument('--alphabet')
+        if cmd=='proof':a.add_argument('--out',type=Path,help='New directory for font and menu proof sheets')
+        if cmd=='input':a.add_argument('--templates',type=Path,help='Write empty 11x11 masks outside the pack for missing donor glyphs')
         if cmd=='build':
             a.add_argument('--3dstool',dest='builder',default='3dstool')
             a.add_argument('--output',type=Path)
@@ -165,11 +172,74 @@ def main():
             (staged/'pack/terminology.tsv').write_bytes(('record\tterm\tdecision\tnote\n'+''.join(line+'\treview\t\n' for line in lines)).encode())
             manifest=staged/'pack/manifest.json'
             m=json.loads(manifest.read_text('utf8'))
+            sys.path.insert(0,str(ROOT/'tools'))
+            from pack_typography import standard_input
+            tag=args.locale.split('-')[0]
+            labels={
+                'en':['Language','More','Saved for restart','Save failed','Town Magic','Expanded Reginald menu'],
+                'it':['Lingua','Altre','Salvato. Riavvia.','Errore salvataggio','Opzioni','Menu esteso di Reginaldo'],
+                'ja':['言語','次へ','再起動で反映','保存できません','町の魔法','テツの拡張メニュー'],
+                'ru':['Язык','Ещё','Сохранено','Ошибка','Магия города','Расширенное меню Реджинальда'],
+            }
+            m['schema']=2
+            m['menuText']=dict(zip(('language','more','saved','saveError','reginald','expandedReginald'),labels.get(tag,labels['en'])))
+            typ=standard_input(args.locale,args.alphabet)
+            (staged/'pack/input.json').write_text(json.dumps(typ,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+            table=staged/'pack/strings.tsv';lines=table.read_text('utf8').splitlines()
+            for index,line in enumerate(lines):
+                if line.startswith('msg.32082.4\t'):lines[index]=line.replace('Town Magic',m['menuText']['reginald'])
+            table.write_bytes(('\n'.join(lines)+'\n').encode())
+            feature_prefixes=('msg.32082.','msg.32083.','msg.52000.','msg.52001.','msg.52100.','msg.52101.','msg.52102.')
+            worklist=['id\ttext']+[line for line in lines if line.startswith(feature_prefixes)]
+            (staged/'reginald-worklist.tsv').write_bytes(('\n'.join(worklist)+'\n').encode())
             m.update(locale=args.locale,displayName=args.name,credits=args.credit,rightsNotes=args.rights)
             manifest.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-            validate(staged/'pack',staged/'catalog.json')
+            check=subprocess.run(['node',ROOT/'validate.mjs',staged/'pack',staged/'catalog.json'],capture_output=True,text=True,encoding='utf8')
+            report=json.loads(check.stdout)
+            if any(not msg.startswith('Provide a glyph mask for ') for msg in report['errors']):raise ValueError(check.stdout[:2000])
+            if report['errors']:print('Font artwork required:',*report['errors'],sep='\n')
             os.rename(staged,target)
         print(target)
+    elif args.command=='upgrade':
+        sys.path.insert(0,str(ROOT/'tools'))
+        from pack_typography import standard_input
+        m=json.loads((pack/'manifest.json').read_text('utf8'))
+        if m['schema']==2:raise ValueError('This pack already uses schema 2')
+        if (pack/'input.json').exists():raise ValueError('Existing input.json requires manual migration')
+        words=next((v.split('\t',1)[1] for v in (pack/'strings.tsv').read_text('utf8').splitlines() if v.startswith('msg.32082.4\t')),None)
+        captions=[v for v in re.split(r'<X\d+>',words or '') if v]
+        if len(captions)!=5:raise ValueError('Use the common-engine catalog with its five Reginald choices')
+        mapping=standard_input(args.locale,args.alphabet)
+        m['menuText']={**{'language':'Language','more':'More','saved':'Saved for restart','saveError':'Save failed'},**m.get('menuText',{}),'reginald':captions[3],'expandedReginald':'Expanded Reginald menu'}
+        m['schema']=2
+        with tempfile.TemporaryDirectory(prefix='input-upgrade-',dir=target) as td:
+            tmp=Path(td);(tmp/'input.json').write_text(json.dumps(mapping,ensure_ascii=False,indent=2)+'\n',encoding='utf8');(tmp/'manifest.json').write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+            os.replace(tmp/'input.json',pack/'input.json')
+            try:os.replace(tmp/'manifest.json',pack/'manifest.json')
+            except OSError:(pack/'input.json').unlink();raise
+        print('Review menuText, input.json and msg.32082.4, then run check.')
+    elif args.command=='proof':
+        sys.path.insert(0,str(ROOT/'tools'))
+        from input_proof import proof
+        proof(w/'en',pack,cat,args.out or target/'proof')
+    elif args.command=='input':
+        from PIL import Image
+        check=subprocess.run(['node',ROOT/'validate.mjs',pack,cat],capture_output=True,text=True,encoding='utf8')
+        report=json.loads(check.stdout)
+        profile=json.loads((pack/'input.json').read_text('utf8'))
+        reference=json.loads((ROOT/'docs/input-reference.json').read_text('utf8'))
+        print('Keyboard',profile['keyboard']['mode'])
+        layout=reference['keyboard'] if profile['keyboard']['mode']=='inherit' else profile['keyboard']
+        for layer in ('upper','lower'):print(layer,*layout[layer],sep='\n')
+        print('Font coverage',json.dumps(report.get('typography',{}),ensure_ascii=False))
+        for error in report['errors']:
+            print(error)
+            if args.templates and error.startswith('Provide a glyph mask for '):
+                args.templates.mkdir(parents=True,exist_ok=True)
+                id=error.split('U+',1)[1].split(' ',1)[0].zfill(4)
+                out=args.templates/('U'+id+'.png')
+                if not out.exists():Image.new('RGBA',tuple(reference['donorCell']),(255,255,255,0)).save(out)
+        if report['errors']:sys.exit(1)
     elif args.command=='check':
         print(json.dumps(validate(pack,cat),indent=2))
     elif args.command=='build':

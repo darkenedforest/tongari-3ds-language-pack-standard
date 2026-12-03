@@ -6,7 +6,7 @@ This repository contains the contributor tools for *Tongari Boushi to Mahou no M
 
 ## Start a language
 
-Install Python 3.11+, Node 20+, Pillow and ndspy. The preparation command uses CTRTool 1.1.0 and xdelta3. Building the preview also uses 3dstool 1.2.6. The executables can be on PATH or passed by full path. [CTRTool](https://github.com/3DSGuy/Project_CTR) · [xdelta3](https://github.com/jmacd/xdelta) · [3dstool](https://github.com/dnasdw/3dstool)
+Install Python 3.11+, Node 20+ and the Python packages in requirements.txt. The preparation command uses CTRTool 1.1.0 and xdelta3. Building the preview also uses 3dstool 1.2.6. The executables can be on PATH or passed by full path. [CTRTool](https://github.com/3DSGuy/Project_CTR) · [xdelta3](https://github.com/jmacd/xdelta) · [3dstool](https://github.com/dnasdw/3dstool)
 
 ```sh
 python -m pip install -r requirements.txt
@@ -14,6 +14,8 @@ python author.py prepare --rom "path/to/clean.3ds"
 python author.py start --locale fr --name "Français" --credit "Your translation team" --rights "Replace this with your actual provenance and permission to submit."
 python author.py check --locale fr
 ```
+
+Translate the required menu captions in `manifest.json` and check `input.json` for the typing alphabet and both keyboard layers. See [menus, fonts and keyboard input](docs/menu-and-keyboard.md).
 
 Edit `private/reference/packs/fr/pack/strings.tsv`. Use the adjacent glossary and catalog to find records, constraints and image targets. The initial strings are reference material. Choose the scope, test scenes and name conventions before translating large batches. Substitute your locale in all commands.
 

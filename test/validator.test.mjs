@@ -54,3 +54,16 @@ test('an explicit canonical reference resolves its review row',t=>{
 test('native controls cannot change order',t=>{
  const r=productionFixture(t,p=>edit(p,'strings.tsv',s=>s.replace('<X1>Voile de lune<X2>','<X2>Voile de lune<X1>')));assert.match(r.errors.join(),/Control tokens differ/);
 });
+function inputFixture(t,change){
+ return run(t,p=>{
+  edit(p,'manifest.json',s=>JSON.stringify({...JSON.parse(s),schema:2,
+    menuText:{language:'Langue',more:'Suite',saved:'Enregistré',saveError:'Erreur',reginald:'Magie',expandedReginald:'Menu étendu'}}));
+  writeFileSync(join(p,'input.json'),JSON.stringify({schema:1,alphabet:'Aa',displayOnly:'',keyboard:{mode:'inherit'},glyphs:{}}));
+  change?.(p);
+ });
+}
+test('schema 2 accepts explicit inherited input and translated menu labels',t=>assert.deepEqual(inputFixture(t),[]));
+test('schema 2 requires all title and Reginald labels',t=>assert.match(inputFixture(t,p=>edit(p,'manifest.json',s=>{const m=JSON.parse(s);delete m.menuText.expandedReginald;return JSON.stringify(m);})).join(),/menuText/));
+test('drawing a Cyrillic glyph alone does not provide a typing key',t=>assert.match(inputFixture(t,p=>edit(p,'input.json',s=>JSON.stringify({...JSON.parse(s),alphabet:'Ж'}))).join(),/No input key for Ж/));
+test('custom keyboard validates exactly five rows and ten BMP keys',t=>assert.match(inputFixture(t,p=>edit(p,'input.json',s=>JSON.stringify({...JSON.parse(s),keyboard:{mode:'custom',upper:['ABC'],lower:['abc']}}))).join(),/five rows/));
+test('an unassigned private-use key is rejected',t=>assert.match(inputFixture(t,p=>edit(p,'input.json',s=>JSON.stringify({...JSON.parse(s),alphabet:'\uE100'}))).join(),/Invalid input/));
