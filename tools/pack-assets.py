@@ -58,53 +58,127 @@ def replace_members(data,changes,codec):
     struct.pack_into('<I',result,4,len(result))
     return result
 
-def scan(source,tools,pack=None,output=None,preview=None,requested=None):
+def model_levels(body, texture, bpp):
+    name, width, height, fmt, offset, size = texture
+
+    def level_size(w, h):
+        tiled_w = max(8, 1 << (w - 1).bit_length())
+        tiled_h = max(8, 1 << (h - 1).bit_length())
+        return tiled_w * tiled_h * bpp // 8
+
+    if min(width, height, size) <= 0 or offset < 0 or offset + size > len(body):
+        raise ValueError('Invalid model texture bounds: ' + name)
+    if size == level_size(width, height):
+        return [texture]
+
+    # Match the image descriptor by its payload, then read its TXOB level count.
+    levels = []
+    pos = body.find(b'TXOB')
+    while pos >= 0:
+        obj = pos - 4
+        if obj >= 0 and obj + 0x3c <= len(body):
+            field = obj + 0x38
+            desc = field + struct.unpack_from('<i', body, field)[0]
+            if 0 <= desc <= len(body) - 16:
+                h, w, total, displacement = struct.unpack_from('<IIIi', body, desc)
+                if (w, h, total, desc + 12 + displacement) == (width, height, size, offset):
+                    count = struct.unpack_from('<I', body, obj + 0x28)[0]
+                    if not 2 <= count <= max(w, h).bit_length():
+                        raise ValueError('Invalid mip count: ' + name)
+                    cursor = offset
+                    for _ in range(count):
+                        length = level_size(w, h)
+                        levels.append((name, w, h, fmt, cursor, length))
+                        cursor += length
+                        w, h = max(1, w // 2), max(1, h // 2)
+                    if cursor != offset + size:
+                        raise ValueError('Mip sizes differ from image descriptor: ' + name)
+                    return levels
+        pos = body.find(b'TXOB', pos + 4)
+    raise ValueError('Missing mip descriptor: ' + name)
+
+def scan(source,tools,pack=None,output=None,preview=None,requested=None,extra_model_ids=None):
     tbaf,darc,bclim,bclyt,cgfx=tools
     entries=[];applied=set();seen=set();layout_rows=[]
+    supplied = {p.stem for p in (pack/'art').glob('*.png')} if pack else set()
     translated={}
     if pack:
         for line in (pack/'strings.tsv').read_text(encoding='utf8').splitlines()[1:]:
             id,value=line.split('\t',1)
             if id.startswith('layout.'):translated[id]=re.sub(r'\\([n\\])',lambda m:'\n' if m[1]=='n' else chr(92),value)
 
+    def scan_model(body, prefix, legacy_member):
+        next_model=None
+        for tex in cgfx.textures(body):
+            levels = model_levels(body, tex, bclim.BPP[tex[3]])
+            surface = prefix + '/' + tex[0]
+            base_art = None
+            for index, level in enumerate(levels):
+                _, w, h, fmt, off, size = level
+                key = f'{surface}/mip{index}' if index else surface
+                id = 'art.' + hashlib.sha256(key.encode()).hexdigest()[:24]
+                if id in seen:
+                    raise ValueError('Duplicate model texture ' + key)
+                seen.add(id)
+                if extra_model_ids is not None and (not legacy_member or len(levels) > 1):
+                    extra_model_ids.add(id)
+                entries.append({'id': id, 'kind': 'image', 'surface': key,
+                                'required': False, 'width': w, 'height': h})
+                if preview and id == requested:
+                    cgfx.decode(body, level).save(preview)
+                if id in supplied:
+                    with Image.open(pack/'art'/(id+'.png')) as im:
+                        if im.size != (w, h):
+                            raise ValueError('Model texture dimensions ' + id)
+                        art = im.convert('RGBA')
+                    applied.add(id)
+                elif base_art is not None:
+                    art = base_art.resize((w, h), Image.Resampling.BOX)
+                else:
+                    continue
+                if art.tobytes() == cgfx.decode(body, level).convert('RGBA').tobytes():
+                    continue
+                if index == 0 and len(levels) > 1:
+                    base_art = art
+                encoded = cgfx.encode(art, body, level)
+                if len(encoded) != size:
+                    raise ValueError('Changed mip payload size ' + id)
+                if next_model is None:
+                    next_model = bytearray(body)
+                next_model[off:off+size] = encoded
+        return next_model
+
     inventory=json.loads((ROOT/'docs/inventory.json').read_text())
     rows={r['path']:r for r in inventory['changes']}
     audit=json.loads((ROOT/'docs/tarc-inventory-verified.json').read_text())
     model_members={r['path']:{x['key'].split('@')[0].rsplit('#',1)[-1] for x in r['changes']} for r in audit['archives'] if r['path'].startswith('romfs/model/')}
-    files=list((source/'romfs/ui').glob('*.tarc'))+[source/rel for rel in model_members]
+    models = source/'romfs/model'
+    files = list((source/'romfs/ui').glob('*.tarc'))
+    files.extend(p for p in models.rglob('*') if p.suffix in ('.tarc', '.bctex', '.bcmdl'))
     for file in sorted(files):
         rel=file.relative_to(source).as_posix()
         outer=None;changes={};data=file.read_bytes();ordinals={}
+        is_model = rel.startswith('romfs/model/')
+        if is_model and file.suffix != '.tarc':
+            if not data.startswith(b'CGFX'):
+                raise ValueError('Expected CGFX model: ' + rel)
+            updated = scan_model(data, rel, False)
+            if updated is not None:
+                dst = output/rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(updated)
+            continue
         for m in members(data):
             name=m['name']
             identity=f"{name}#{m['id']:08x}"
             seq=ordinals.get(identity,0);ordinals[identity]=seq+1
             identity+=f'@{seq}'
-            is_model=rel in model_members
-            if is_model:
-                if format(m['id'],'08x') not in model_members[rel]:continue
-            elif not name.endswith(('.arc','.bclim')):continue
+            if not is_model and not name.endswith(('.arc','.bclim')):continue
             body=tbaf.decompress(m['data']) if m['comp'] else m['data']
             if is_model:
                 if body[:4]!=b'CGFX':continue
-                next_model=None
-                for tex in cgfx.textures(body):
-                    texname,w,h,fmt,off,size=tex
-                    # Expose single-level textures. Preserve other mip chains intact.
-                    pixels=max(8,1<<(w-1).bit_length())*max(8,1<<(h-1).bit_length())
-                    if off<0 or off+size>len(body) or size!=pixels*bclim.BPP[fmt]//8:continue
-                    key='/'.join([rel,identity,texname])
-                    id='art.'+hashlib.sha256(key.encode()).hexdigest()[:24]
-                    if id in seen:raise ValueError('Duplicate model texture '+key)
-                    seen.add(id);entries.append({'id':id,'kind':'image','surface':key,'required':False,'width':w,'height':h})
-                    if preview and id==requested:cgfx.decode(body,tex).save(preview)
-                    if pack and (pack/'art'/(id+'.png')).exists():
-                        with Image.open(pack/'art'/(id+'.png')) as im:
-                            if im.size!=(w,h):raise ValueError('Model texture dimensions '+id)
-                            if im.convert('RGBA').tobytes()!=cgfx.decode(body,tex).tobytes():
-                                if next_model is None:next_model=bytearray(body)
-                                next_model[off:off+size]=cgfx.encode(im,body,tex)
-                        applied.add(id)
+                legacy_member = format(m['id'], '08x') in model_members.get(rel, ())
+                next_model = scan_model(body, rel + '/' + identity, legacy_member)
                 if next_model is not None:changes[m['at']]=bytes(next_model)
                 continue
             nested=body.startswith(b'darc')
@@ -189,7 +263,6 @@ def scan(source,tools,pack=None,output=None,preview=None,requested=None):
                 data=prior
             dst.write_bytes(replace_members(data,changes,tbaf))
     if pack:
-        supplied={f.stem for f in (pack/'art').glob('*.png')}
         if supplied!=applied:raise ValueError('Unmapped art: '+str(supplied-applied))
     return entries,layout_rows
 
@@ -232,9 +305,15 @@ def main():
         else:
             args.output.mkdir(parents=True)
             subprocess.run(['node',ROOT/'tools/fixed-pack.mjs','compile',args.source,args.output,args.pack],check=True)
-            images,_=scan(args.source,tools,args.pack,args.output)
+            extra_model_ids=set()
+            images,_=scan(args.source,tools,args.pack,args.output,extra_model_ids=extra_model_ids)
             catalog=json.loads((args.pack.parent/'catalog.json').read_text('utf8'))
-            if [e for e in catalog['entries'] if e['kind']=='image' or e['id'].startswith('layout.')]!=images:raise ValueError('Image catalog differs from installed reference')
+            assigned = [e for e in catalog['entries'] if e['kind']=='image' or e['id'].startswith('layout.')]
+            legacy = [entry for entry in images if entry['id'] not in extra_model_ids]
+            if assigned != images and assigned != legacy:
+                raise ValueError('Image catalog differs from installed reference')
+            if assigned == legacy and any(p.stem in extra_model_ids for p in (args.pack/'art').glob('*.png')):
+                raise ValueError('Additional model artwork requires the current catalog')
             manifest=json.loads((args.pack/'manifest.json').read_text(encoding='utf8'))
             if manifest['schema']==2:
                 from pack_typography import compile_fonts

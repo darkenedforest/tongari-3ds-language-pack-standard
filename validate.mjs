@@ -35,7 +35,7 @@ function png(b){
 export function validate(pack,cat){
  const errors=[], defs=new Map(), values=new Map(), images=new Set();let c,m,names,catalogHash,pendingTerms=0,typography;
  try {
-  const bytes=file(cat);catalogHash=createHash('sha256').update(bytes).digest('hex');c=JSON.parse(utf8(bytes));
+  const bytes=file(cat,32*1024*1024);catalogHash=createHash('sha256').update(bytes).digest('hex');c=JSON.parse(utf8(bytes));
   if(!keys(c,['schema','game','profile','entries'])||c.schema!==1||c.game!==GAME||!str(c.profile)||!Array.isArray(c.entries)||!c.entries.length) throw Error('invalid header');
   for(const e of c.entries){
    const core=['id','kind','surface','required'];

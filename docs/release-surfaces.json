@@ -1076,55 +1076,55 @@
     {
       "path": "romfs/model/char/npc_model_base.tarc",
       "difference": "it-only",
-      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "accounting": "Catalogued model textures and their native mip levels. Review every model instance that displays translated art.",
       "changedMembers": 1
     },
     {
       "path": "romfs/model/char/npc_model_clothtex.tarc",
       "difference": "divergent",
-      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "accounting": "Catalogued model textures and their native mip levels. Review every model instance that displays translated art.",
       "changedMembers": 2
     },
     {
       "path": "romfs/model/map/object/season/map_field_object_tex.tarc",
       "difference": "it-only",
-      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "accounting": "Catalogued model textures and their native mip levels. Review every model instance that displays translated art.",
       "changedMembers": 9
     },
     {
       "path": "romfs/model/map/plane/map_plane_model.tarc",
       "difference": "divergent",
-      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "accounting": "Catalogued model textures and their native mip levels. Review every model instance that displays translated art.",
       "changedMembers": 10
     },
     {
       "path": "romfs/model/map/plane/map_plane_tex.tarc",
       "difference": "it-only",
-      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "accounting": "Catalogued model textures and their native mip levels. Review every model instance that displays translated art.",
       "changedMembers": 1
     },
     {
       "path": "romfs/model/map/shoppingmall/map_shoppingmall_model.tarc",
       "difference": "divergent",
-      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "accounting": "Catalogued model textures and their native mip levels. Review every model instance that displays translated art.",
       "changedMembers": 50
     },
     {
       "path": "romfs/model/map/shoppingmall/shop_kanban_season_tex.tarc",
       "difference": "divergent",
-      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "accounting": "Catalogued model textures and their native mip levels. Review every model instance that displays translated art.",
       "changedMembers": 7
     },
     {
       "path": "romfs/model/map/shoppingmall/shop_kanban_tex.tarc",
       "difference": "divergent",
-      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "accounting": "Catalogued model textures and their native mip levels. Review every model instance that displays translated art.",
       "changedMembers": 27
     },
     {
       "path": "romfs/model/npc/npc_model.tarc",
       "difference": "it-only",
-      "accounting": "Catalogued single-level textures. Inspect model and mip chains.",
+      "accounting": "Catalogued model textures and their native mip levels. Review every model instance that displays translated art.",
       "changedMembers": 1
     },
     {
