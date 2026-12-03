@@ -41,6 +41,14 @@ RomFS/script.tarc contains EVSC event records and actor scripts. The event and a
 - The three supported common.tarc tables are MenuString, ItemSlotWindowMessageData and GameCoinShop. The table contains a UTF-16 pool and relocated pointers in records. The compiler rebuilds the pool, preserves non-pointer fields, relocates each pointer and updates the table header. table IDs retain the row and field within that table.
 - code.ui IDs represent reviewed string loads in the common executable. The preview builder verifies the reference fingerprints and writes the submitted string through the maintainer adapter. Contributors supply text within its limit. See the qualification record for outstanding upstream targets.
 
+## Downloadable items and shops
+
+The English feature profile supplies 147 item archives, 24 shops and one mall under `romfs/content`. The contributor catalog includes 246 fixed text fields in these files. Search for `term.dlc.item.6500.name` to find an item name. The inventory table also has a record numbered 6500 with placeholder wording. Edit the DLC record for the downloadable item.
+
+Each shop has a keeper, shop name, recommendation caption and featured-item line. The mall has a name, hours caption and keeper. Use the **filename’s number** in the catalog ID. For example, `term.dlc.shop.05.name` edits the label in `dlshop_05.tarc`, whose embedded record is numbered 14. Preserve both numbers. Five shop recommendations have a verified merchandise ID and a matching item name. The validator checks the translated name or an approved grammatical form in those five lines. Review the remaining recommendations in context.
+
+Use the capacity shown by `author.py lookup`. Item names have space for 19 UTF-16 units. Shop keepers have 10, shop names 24 and the two recommendation lines 30 each. Mall labels use the verified extent of each original string. The compiler preserves the terminator, adjacent fields, prices and stock. The catalog also indexes 24 shop images and 215 embedded CGFX texture levels. Search `romfs/content/` in the catalog to find these. The paired clothing texture chunks (`.tchnk`) require separate format verification.
+
 ## Art and layouts
 
 1. Search catalog.json for the archive, texture or pane. The image surface includes the RomFS path, TBAF member hash and occurrence, and nested resource path. Duplicate member names exist in real magazine assets.

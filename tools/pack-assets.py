@@ -154,6 +154,7 @@ def scan(source,tools,pack=None,output=None,preview=None,requested=None,extra_mo
     model_members={r['path']:{x['key'].split('@')[0].rsplit('#',1)[-1] for x in r['changes']} for r in audit['archives'] if r['path'].startswith('romfs/model/')}
     models = source/'romfs/model'
     files = list((source/'romfs/ui').glob('*.tarc'))
+    files.extend((source/'romfs/content').glob('*.tarc'))
     files.extend(p for p in models.rglob('*') if p.suffix in ('.tarc', '.bctex', '.bcmdl'))
     for file in sorted(files):
         rel=file.relative_to(source).as_posix()
@@ -173,9 +174,10 @@ def scan(source,tools,pack=None,output=None,preview=None,requested=None,extra_mo
             identity=f"{name}#{m['id']:08x}"
             seq=ordinals.get(identity,0);ordinals[identity]=seq+1
             identity+=f'@{seq}'
-            if not is_model and not name.endswith(('.arc','.bclim')):continue
+            content_model = rel.startswith('romfs/content/') and name.endswith(('.bcres', '.bctex', '.bcmdl'))
+            if not (is_model or content_model or name.endswith(('.arc','.bclim'))):continue
             body=tbaf.decompress(m['data']) if m['comp'] else m['data']
-            if is_model:
+            if is_model or content_model:
                 if body[:4]!=b'CGFX':continue
                 legacy_member = format(m['id'], '08x') in model_members.get(rel, ())
                 next_model = scan_model(body, rel + '/' + identity, legacy_member)
@@ -309,11 +311,13 @@ def main():
             images,_=scan(args.source,tools,args.pack,args.output,extra_model_ids=extra_model_ids)
             catalog=json.loads((args.pack.parent/'catalog.json').read_text('utf8'))
             assigned = [e for e in catalog['entries'] if e['kind']=='image' or e['id'].startswith('layout.')]
-            legacy = [entry for entry in images if entry['id'] not in extra_model_ids]
-            if assigned != images and assigned != legacy:
+            before_dlc = [entry for entry in images if not entry['surface'].startswith('romfs/content/')]
+            legacy = [entry for entry in before_dlc if entry['id'] not in extra_model_ids]
+            if assigned not in (images, before_dlc, legacy):
                 raise ValueError('Image catalog differs from installed reference')
-            if assigned == legacy and any(p.stem in extra_model_ids for p in (args.pack/'art').glob('*.png')):
-                raise ValueError('Additional model artwork requires the current catalog')
+            assigned_art = {e['id'] for e in assigned if e['kind'] == 'image'}
+            if any(p.stem not in assigned_art for p in (args.pack/'art').glob('*.png')):
+                raise ValueError('Additional artwork requires the current catalog')
             manifest=json.loads((args.pack/'manifest.json').read_text(encoding='utf8'))
             if manifest['schema']==2:
                 from pack_typography import compile_fonts
