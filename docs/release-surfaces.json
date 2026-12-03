@@ -1142,7 +1142,7 @@
     {
       "path": "romfs/talkstart.tarc",
       "difference": "en-only",
-      "accounting": "Conversation-start rules. English changes one numeric byte in 468 records across 12 members. Japanese and Italian match. No translated string payload in these edits.",
+      "accounting": "Shared story eligibility from English 1.47/1.5. The 468 changed flag bytes unlock classmate stories while preserving seasonal data. Each installed locale resolves its own dialogue text.",
       "changedMembers": 12
     },
     {

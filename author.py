@@ -107,6 +107,7 @@ def main():
     a.add_argument('--clock-format',choices=['12h','24h'],help='Bag clock format for this language')
     a.add_argument('--alphabet',help='Required lower-case typing alphabet for a custom locale')
     a=sub.add_parser('reference');a.add_argument('--profile',choices=['en','it','base'],required=True)
+    a=sub.add_parser('download-names');a.add_argument('--locale',choices=['ja','it'],required=True);a.add_argument('output',type=Path)
     a=sub.add_parser('lookup');a.add_argument('id');a.add_argument('--profile',choices=['en','it','base'],default='en')
     for cmd in ('explain','image'):
         a=sub.add_parser(cmd)
@@ -157,6 +158,8 @@ def main():
         return target
     if args.command=='reference':
         print(reference(args.profile));return
+    if args.command=='download-names':
+        return run('node',ROOT/'tools/builtin-downloads.mjs',w,args.locale,'--labels',args.output)
     if args.command=='lookup':
         source=reference(args.profile);entries=json.loads((source/'catalog.json').read_text('utf8'))['entries']
         target=next((r for r in entries if r['id']==args.id),None)

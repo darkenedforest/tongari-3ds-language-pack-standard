@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {readTarc} from './tarc.mjs';
+import {downloadFields,writeDownloadField} from './download-fields.mjs';
 import {lz11} from './text-slot-audit.mjs';
 import {tokenize,encode,rebuildTarc,packGroup} from './message-pack.mjs';
 
@@ -151,9 +152,6 @@ for(const [rel,kind,slots] of [
 // The pinned English release contains 147 item records, 24 shops and one mall.
 const dlcAssigned = !assigned || assigned.some(e => e.surface.startsWith('term.dlc.'));
 const dlcDir = path.join(root,'romfs/content');
-// The displayed English name and a merchandise ID in the same shop agree.
-const merchandiseLinks = { '01':[7303,149], '03':[8004,124], '09':[8013,124],
-                           '11':[8008,124], '13':[8001,124] };
 if(dlcAssigned && fs.existsSync(dlcDir)){
  for(const filename of fs.readdirSync(dlcDir).sort()){
   const match = /^(dlitem|dlshop|dlmall)_(\d+)\.tarc$/.exec(filename);
@@ -163,32 +161,11 @@ if(dlcAssigned && fs.existsSync(dlcDir)){
   const payloads=archive.names.filter(n => n && n.startsWith(kind+'_') && n.endsWith('.bin'));
   if(payloads.length!==1)throw Error('Unexpected downloadable record: '+filename);
   const member=payloads[0], bytes=archive.get(member), edited=Buffer.from(bytes);
-  const expectedSize={dlitem:244,dlshop:1912,dlmall:284}[kind];
-  const memberId=Number(member.slice(kind.length+1,-4));
-  if(bytes.length!==expectedSize || bytes.readUInt16LE(0)!==memberId)throw Error('Unexpected downloadable header: '+filename);
-  // Limits exclude adjacent gameplay fields. The mall has a single reference
-  // record, so its three labels use the verified text spans in that record.
-  const spans={
-   dlitem:[['name',2,0x2a]],
-   dlshop:[['keeper',0x1c,0x32],['name',0x32,0x64],['recommendation',0x454,0x492],['display-item',0x492,0x4d0]],
-   dlmall:[['name',2,12],['hours',0x34,0x62],['keeper',0x68,0x7e]]
-  }[kind];
-  for(const [label,start,end] of spans){
-   const old=bytes.subarray(start,stringEnd(bytes,start,end));
-   const id='term.dlc.'+kind.slice(2)+'.'+archiveNumber+'.'+label;
-   const translated=field(id,'term.dlc.'+kind.slice(2)+'.'+label,old,(end-start)/2-1);
-   if(kind==='dlshop' && label==='display-item' && merchandiseLinks[archiveNumber]){
-    const [item,position]=merchandiseLinks[archiveNumber];
-    if(bytes.readUInt16LE(position)!==item)throw Error('Unexpected featured item: '+filename);
-    entries[entries.length-1].termIds=['term.dlc.item.'+item+'.name'];
-   }
-   if(!old.equals(translated)){
-    // Only overwrite the old string and the space actually needed to grow it.
-    const used=Math.max(old.length,translated.length)+2;
-    if(bytes.subarray(start+old.length+2,start+used).some(x=>x!==0))throw Error('Occupied downloadable field: '+id);
-    edited.fill(0,start,start+used);
-    translated.copy(edited,start);
-   }
+  for(const spec of downloadFields(kind,archiveNumber,member,bytes)){
+   const {id,label,start,end,original,merchandise}=spec;
+   const translated=field(id,'term.dlc.'+kind.slice(2)+'.'+label,original,(end-start)/2-1);
+   if(merchandise)entries[entries.length-1].termIds=[merchandise];
+   writeDownloadField(edited,spec,translated);
   }
   archive.update(member,bytes,edited);
   archive.finish();

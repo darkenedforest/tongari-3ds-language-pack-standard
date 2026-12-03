@@ -66,7 +66,7 @@ def load_face(tbaf,reader,archive,name):
 
 def compile_fonts(source,pack,output,tools,assets,work,required):
     reader,patcher=font_readers(work);tbaf=tools[0]
-    spec=json.loads((pack/'input.json').read_text('utf8'))
+    spec=json.loads((pack/'input.json').read_text('utf8')) if pack is not None else {'glyphs':{}}
     if not required:return
     original=source/'romfs/ui/menu_font.tarc';raw=original.read_bytes()
     donor=load_face(tbaf,reader,source/'romfs/ui/menu_acceptable_use_policy.tarc','LC_full')

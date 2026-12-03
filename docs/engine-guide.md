@@ -50,6 +50,7 @@ The browser offers one gameplay checkbox. Every installed language uses the same
 | Dorm menu, schedules and travel | Original menu routes, doors, spells and teacher schedules | Town Magic, lesson help and eight teacher shortcuts. Each of the four teachers offers Town Magic in the staff room and classroom menu. The original schedule choice remains available. Italian 1.9 used unconditional changes to seven door events. The merged option uses the common engine’s conditional doors. |
 | Money, bonds, restocking, materials | Original gameplay hooks | Shared convenience hooks and localized menu choices |
 | Hold B during dialogue | Original newly pressed input | Holding B requests fast text. The native typewriter input was exercised with held and newly pressed buttons. |
+| Classmate conversations | English 1.47 topic eligibility, including 468 student stories, with localized dialogue | Same eligibility |
 | Gifts, relationships and the English story edit | Events 105003, 128080 and 159010 use the English release records. The gift and relationship changes are shared with the Italian release. | Same records |
 | Built-in downloads | English-added downloadable items, shops and mall are available on the common engine | Same content |
 
@@ -76,6 +77,13 @@ Recipe titles can differ from the product name, recipe instructions and the word
 The English feature profile supplies 147 item archives, 24 shops and one mall under `romfs/content`. The contributor catalog includes 246 fixed text fields in these files. Search for `term.dlc.item.6500.name` to find an item name. The inventory table also has a record numbered 6500 with placeholder wording. Edit the DLC record for the downloadable item.
 
 Each shop has a keeper, shop name, recommendation caption and featured-item line. The mall has a name, hours caption and keeper. Use the **filename’s number** in the catalog ID. For example, `term.dlc.shop.05.name` edits the label in `dlshop_05.tarc`, whose embedded record is numbered 14. Preserve both numbers. Five shop recommendations have a verified merchandise ID and a matching item name. The validator checks the translated name or an approved grammatical form in those five lines. Review the remaining recommendations in context.
+
+The merged release supplies Italian and Japanese names for the bundled downloads. Twenty-three Japanese item names come directly from the cartridge’s pre-download records. The other 124 Japanese item names and all 147 Italian item names are new adaptations of the English release. Shop and mall interface text is localized separately from product and shop artwork. Recommendations use the same installed item names as the inventory. Export the complete set of 246 merged labels from your prepared workspace:
+
+    python author.py download-names --locale ja private/merged-ja-downloads.tsv
+    python author.py download-names --locale it private/merged-it-downloads.tsv
+
+These are integration references. The original Italian 1.9 cartridge profile contains its original pre-download data. The Japanese-only standard installer selection preserves the original cartridge byte for byte.
 
 Use the capacity shown by `author.py lookup`. Item names have space for 19 UTF-16 units. Shop keepers have 10, shop names 24 and the two recommendation lines 30 each. Mall labels use the verified extent of each original string. The compiler preserves the terminator, adjacent fields, prices and stock. The catalog also indexes 24 shop images and 215 embedded CGFX texture levels. Search `romfs/content/` in the catalog to find these. The English profile also includes 76 downloadable clothing textures in 38 pairs.
 
