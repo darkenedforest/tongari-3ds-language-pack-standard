@@ -130,10 +130,11 @@ def main():
     if args.command=='prepare': return prepare(w,args)
     state=json.loads((w/'reference.json').read_text('utf8'))
     code_map=w/'code-text.json'
-    if json.loads(code_map.read_bytes()).get('otherLegacyTargets') == 14:
+    cached=json.loads(code_map.read_bytes())
+    if 'referenceCopies' not in cached:
         import runpy
-        extend=runpy.run_path(str(ROOT/'tools/map-code-text.py'))['extend_mapping']
-        updated=extend(json.loads(code_map.read_bytes()))
+        mapper=runpy.run_path(str(ROOT/'tools/map-code-text.py'))
+        updated=mapper['record_literal_copies'](mapper['extend_mapping'](cached), w)
         with tempfile.TemporaryDirectory(prefix='refresh-map-',dir=w) as tmp:
             current=Path(tmp)/'code-text.json'
             current.write_text(json.dumps(updated,indent=2)+'\n',encoding='utf8')
@@ -163,7 +164,10 @@ def main():
         with (source/'pack/strings.tsv').open(encoding='utf8') as rows:
             text=next((row.partition('\t')[2].rstrip('\n') for row in rows if row.startswith(args.id+'\t')),None)
         uses=[e['id'] for e in entries if args.id in e.get('termIds',[])]
-        print(json.dumps({'target':target,'text':text,'linkedRecords':uses},ensure_ascii=False,indent=2));return
+        result={'target':target,'text':text,'linkedRecords':uses}
+        copies=[r for r in json.loads(code_map.read_bytes())['referenceCopies'] if r['targetId']==args.id]
+        if copies:result['referenceCopies']=copies
+        print(json.dumps(result,ensure_ascii=False,indent=2));return
     if args.command=='explain':
         return run('node',ROOT/'tools/message-pack.mjs','explain',w/args.profile/'romfs/message/message.tarc',args.id)
     if args.command=='image':

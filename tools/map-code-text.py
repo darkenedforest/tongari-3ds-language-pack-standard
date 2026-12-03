@@ -24,6 +24,28 @@ def extend_mapping(mapping):
     mapping['otherLegacyTargets'] = len(mapping['unresolvedBaseAddresses'])
     return mapping
 
+def record_literal_copies(mapping, local):
+    # These inline copies and their separately referenced labels can differ by
+    # release. Keep the released English name fallback distinct from "Empty".
+    cases = [(0x54b180,0x343d1c), (0x54b18c,0x343d14)]
+    targets = {t['baseOffset']:t for t in mapping['targets']}
+    images = {l:(local/l/'exefs/code.bin').read_bytes() for l in ('base','en','it')}
+    copies = []
+    for address, canonical in cases:
+        offset=address-0x100000
+        target=targets[canonical-0x100000]
+        jp=utf16(images['base'],offset)
+        en=utf16(images['en'],offset)
+        it=utf16(images['it'],offset+0x1000)
+        if (jp!=utf16(images['base'],target['baseOffset']) or en!=jp
+                or sha(it)!=target['itHash'] or len(it)!=target['itBytes']):
+            raise ValueError('Unexpected bytes in legacy literal copy '+hex(address))
+        copies.append({'legacyAddress':hex(address),'targetId':target['id'],
+                       'offsets':{'base':offset,'en':offset,'it':offset+0x1000},
+                       'sourceHashes':{'base':sha(jp),'en':sha(en),'it':sha(it)}})
+    mapping['referenceCopies']=copies
+    return mapping
+
 def mapping(local,tsv):
     raw=tsv.read_bytes()
     if sha(raw)!='44106943892e9635b04a61e274293e17781b7ba6849d1f1852884799be4f37ef':raise ValueError('Wrong upstream code catalog')
@@ -60,7 +82,7 @@ def mapping(local,tsv):
             unresolved.append(row[0]);continue
         claimed.update(k for k,_ in refs)
         result.append(dict(id='code.ui.'+sha(jp+slot.to_bytes(4,'little'))[:16],refs=refs,adr=sites,baseOffset=slot,source=source,italian=match,enHash=sha(text),itHash=sha(want),itBytes=len(want)))
-    return extend_mapping({'sourceCommit':'b6187bc5ede2a368a6de0d75f51cc5da47b71cf2','targets':result,'otherLegacyTargets':len(unresolved),'unresolvedBaseAddresses':unresolved})
+    return record_literal_copies(extend_mapping({'sourceCommit':'b6187bc5ede2a368a6de0d75f51cc5da47b71cf2','targets':result,'otherLegacyTargets':len(unresolved),'unresolvedBaseAddresses':unresolved}),local)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('extracts',type=Path);p.add_argument('tsv',type=Path);args=p.parse_args()
     print(json.dumps(mapping(args.extracts,args.tsv),indent=2))
