@@ -148,6 +148,17 @@ def scan(source,tools,pack=None,output=None,preview=None,requested=None,extra_mo
                 next_model[off:off+size] = encoded
         return next_model
 
+    def scan_chunks(resources):
+        from clothing_textures import scan as scan_clothing
+        records, edits, used = scan_clothing(resources, cgfx, pack/'art' if pack else None, supplied, requested, preview)
+        for entry in records:
+            if entry['id'] in seen:
+                raise ValueError('Duplicate clothing texture '+entry['surface'])
+            seen.add(entry['id'])
+        entries.extend(records)
+        applied.update(used)
+        return edits
+
     inventory=json.loads((ROOT/'docs/inventory.json').read_text())
     rows={r['path']:r for r in inventory['changes']}
     audit=json.loads((ROOT/'docs/tarc-inventory-verified.json').read_text())
@@ -156,6 +167,12 @@ def scan(source,tools,pack=None,output=None,preview=None,requested=None,extra_mo
     files = list((source/'romfs/ui').glob('*.tarc'))
     files.extend((source/'romfs/content').glob('*.tarc'))
     files.extend(p for p in models.rglob('*') if p.suffix in ('.tarc', '.bctex', '.bcmdl'))
+    loose = [(p.relative_to(source).as_posix(), p) for p in sorted(models.rglob('*.tchnk'))]
+    clothing = scan_chunks((key,key,key,p.read_bytes()) for key,p in loose)
+    for key,raw in clothing.items():
+        dst = output/key
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(raw)
     for file in sorted(files):
         rel=file.relative_to(source).as_posix()
         outer=None;changes={};data=file.read_bytes();ordinals={}
@@ -169,7 +186,23 @@ def scan(source,tools,pack=None,output=None,preview=None,requested=None,extra_mo
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.write_bytes(updated)
             continue
-        for m in members(data):
+        archive_members = list(members(data))
+        chunk_rows = []
+        if is_model or rel.startswith('romfs/content/'):
+            occurrences = {}
+            for m in archive_members:
+                if not m['name'].endswith('.tchnk'):
+                    continue
+                key = f"{m['name']}#{m['id']:08x}"
+                seq = occurrences.get(key,0)
+                occurrences[key] = seq+1
+                raw = tbaf.decompress(m['data']) if m['comp'] else m['data']
+                chunk_rows.append((m['at'], f'{rel}/{key}@{seq}', m['name'], raw))
+        if chunk_rows:
+            changes.update(scan_chunks(chunk_rows))
+        for m in archive_members:
+            if m['name'].endswith('.tchnk'):
+                continue
             name=m['name']
             identity=f"{name}#{m['id']:08x}"
             seq=ordinals.get(identity,0);ordinals[identity]=seq+1
@@ -311,9 +344,10 @@ def main():
             images,_=scan(args.source,tools,args.pack,args.output,extra_model_ids=extra_model_ids)
             catalog=json.loads((args.pack.parent/'catalog.json').read_text('utf8'))
             assigned = [e for e in catalog['entries'] if e['kind']=='image' or e['id'].startswith('layout.')]
-            before_dlc = [entry for entry in images if not entry['surface'].startswith('romfs/content/')]
+            before_clothing = [entry for entry in images if '.tchnk#' not in entry['surface'] and not entry['surface'].endswith('.tchnk')]
+            before_dlc = [entry for entry in before_clothing if not entry['surface'].startswith('romfs/content/')]
             legacy = [entry for entry in before_dlc if entry['id'] not in extra_model_ids]
-            if assigned not in (images, before_dlc, legacy):
+            if assigned not in (images, before_clothing, before_dlc, legacy):
                 raise ValueError('Image catalog differs from installed reference')
             assigned_art = {e['id'] for e in assigned if e['kind'] == 'image'}
             if any(p.stem not in assigned_art for p in (args.pack/'art').glob('*.png')):
